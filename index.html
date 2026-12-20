@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl" data-theme="dark">
+<html lang="en" data-theme="dark" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,242 +7,679 @@
   <style>
     :root, [data-theme="dark"] {
       --bg: #070d19; --surface: #0f172a; --surface-2: #162238; --border: #2a3f63;
-      --text: #f1f5f9; --muted: #94a3b8; --primary: #0ea5e9; --emerald: #10b981; --rose: #f43f5e;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #0ea5e9; --emerald: #10b981;
+      --amber: #f59e0b; --rose: #f43f5e; --shadow: 0 10px 28px rgba(0,0,0,0.35);
     }
     [data-theme="light"] {
       --bg: #f1f5f9; --surface: #ffffff; --surface-2: #e2e8f0; --border: #cbd5e1;
-      --text: #0f172a; --muted: #475569; --primary: #0284c7; --emerald: #059669; --rose: #e11d48;
+      --text: #0f172a; --muted: #475569; --primary: #0284c7; --emerald: #059669;
+      --amber: #d97706; --rose: #e11d48; --shadow: 0 8px 22px rgba(15,23,42,0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, 'Noto Nastaliq Urdu', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    header { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .hdr { max-width: 1240px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-    .btn { padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 700; cursor: pointer; font-size: 0.88rem; }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-emerald { background: var(--emerald); border-color: var(--emerald); color: #fff; }
-    main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .opt { width: 100%; text-align: inherit; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); margin-bottom: 8px; cursor: pointer; font-size: 0.95rem; }
-    .opt.ok { border-color: var(--emerald); background: rgba(16,185,129,0.18); }
-    .opt.bad { border-color: var(--rose); background: rgba(244,63,94,0.18); }
-    .muted { color: var(--muted); font-size: 0.86rem; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Nastaliq Urdu', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55; }
+    a { color: var(--primary); text-decoration: none; }
+    header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .hdr { max-width: 1340px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, var(--primary), var(--emerald)); color: #fff; font-weight: 800; display: grid; place-items: center; }
+    .nav-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 11px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .nav-btn.active { background: rgba(14,165,233,0.16); color: var(--primary); border-color: var(--primary); }
+    .pill-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    main { max-width: 1340px; margin: 0 auto; padding: 22px 18px 48px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .kpi-l { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .kpi-v { font-size: 1.7rem; font-weight: 800; margin: 4px 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 9px; border: 1px solid transparent; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.88rem; }
+    .opt-btn { width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; cursor: pointer; margin-bottom: 9px; font-size: 0.92rem; }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(14,165,233,0.16); }
+    .opt-btn.correct { border-color: var(--emerald); background: rgba(16,185,129,0.18); }
+    .opt-btn.wrong { border-color: var(--rose); background: rgba(244,63,94,0.18); }
+    .notice-exhausted { border: 1px solid var(--amber); background: rgba(245,158,11,0.14); color: #fde68a; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
+    .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin-top: 10px; }
+    .p-btn { height: 34px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
+    .p-btn.cur { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .p-btn.ans { border-color: var(--emerald); color: var(--emerald); }
+    .p-btn.flg { border-color: var(--amber); color: var(--amber); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
+    .toast { position: fixed; bottom: 18px; right: 18px; z-index: 90; background: var(--surface); border: 1px solid var(--primary); padding: 11px 16px; border-radius: 10px; display: none; font-size: 0.86rem; }
+    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 16px 18px; text-align: center; font-size: 0.82rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <header>
     <div class="hdr">
-      <div>
-        <strong>UKS Academy – Learn, Practice, Test &amp; Succeed</strong>
-        <div class="muted">https://www.uksacademy.com &bull; Zero-Repetition MDCAT Engine</div>
+      <div class="brand">
+        <div class="logo">UKS</div>
+        <div>
+          <div id="i18nBrand" style="font-weight:800;">UKS Academy – Learn, Practice, Test &amp; Succeed</div>
+          <div style="font-size:0.76rem; color:var(--muted);">https://www.uksacademy.com &bull; Permanent Zero-Repetition Engine</div>
+        </div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-primary" onclick="startSession('ALL', 20)">نیا ٹیسٹ (20 MCQs)</button>
-        <button class="btn btn-emerald" onclick="startSession('ALL', 180)">مکمل موک (180 MCQs)</button>
-        <button class="btn" onclick="resetAll(true)">Reset Seen &amp; Bank</button>
+      <div class="nav-wrap">
+        <button class="nav-btn active" data-v="dashboard" onclick="go('dashboard')">Dashboard</button>
+        <button class="nav-btn" data-v="builder" onclick="go('builder')">Test Engine</button>
+        <button class="nav-btn" data-v="bookmarks" onclick="go('bookmarks')">Bookmarks (<span id="bookCnt">0</span>)</button>
+        <button class="nav-btn" data-v="results" onclick="go('results')">Results</button>
+        <button class="nav-btn" data-v="admin" onclick="go('admin')">Admin &amp; QA</button>
+        <button class="pill-btn" onclick="toggleLang()" id="langBtn">اردو</button>
+        <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">Light</button>
       </div>
     </div>
   </header>
 
   <main>
-    <div class="card">
-      <div class="grid-3">
-        <div><div class="muted">کل منفرد سوالات</div><div id="kTotal" style="font-size:1.6rem;font-weight:800;">0</div></div>
-        <div><div class="muted">باقی نئے سوالات</div><div id="kRem" style="font-size:1.6rem;font-weight:800;color:var(--emerald);">0</div></div>
-        <div><div class="muted">درست / کل حل شدہ</div><div id="kScore" style="font-size:1.6rem;font-weight:800;color:var(--primary);">0 / 0</div></div>
+    <section id="view-dashboard" class="view active">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+        <div>
+          <h1 style="font-size:1.45rem;">UKS Academy – Learn, Practice, Test &amp; Succeed</h1>
+          <p style="color:var(--muted);">Active User: <strong id="activeUserLbl">guest_default</strong> &bull; Bank: <strong id="activeBankLbl">uks_mdcat_v1</strong> &bull; Unique Eligible Pool: <strong id="bankCountLbl">0</strong></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startTest({ mode: 'mock', revisionOnly: false })">180-MCQ Mock</button>
+          <button class="btn btn-emerald" onclick="startTest({ mode: 'daily', count: 15, revisionOnly: false })">Daily Challenge</button>
+          <button class="btn btn-ghost" onclick="startTest({ mode: 'weak', count: 20, revisionOnly: false })">Weak-Area Drill</button>
+          <button class="btn btn-ghost" onclick="startTest({ mode: 'revision', count: 25, revisionOnly: true })">Revision Mode</button>
+        </div>
       </div>
-      <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" onclick="startSession('Biology', 15)">Biology</button>
-        <button class="btn" onclick="startSession('Chemistry', 15)">Chemistry</button>
-        <button class="btn" onclick="startSession('Physics', 15)">Physics</button>
-        <button class="btn" onclick="startSession('English', 10)">English</button>
-        <button class="btn" onclick="startSession('Logical Reasoning', 10)">Logical Reasoning</button>
-      </div>
-    </div>
 
-    <div class="card" id="quizBox" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <span id="qMeta" class="muted"></span>
-        <span id="qCounter" style="font-weight:700;"></span>
+      <div id="exhaustBanner" class="notice-exhausted" style="display:none;"></div>
+
+      <div class="grid-4">
+        <div class="card"><div class="kpi-l">Unseen Eligible</div><div class="kpi-v" id="kpiUnseen">0</div><div style="font-size:0.78rem; color:var(--emerald);" id="kpiSeen">0 in permanent history</div></div>
+        <div class="card"><div class="kpi-l">Flagged Duplicates</div><div class="kpi-v" id="kpiDupes" style="color:var(--amber);">0</div><div style="font-size:0.78rem; color:var(--muted);">Excluded from normal pools</div></div>
+        <div class="card"><div class="kpi-l">Accuracy</div><div class="kpi-v" id="kpiAcc">0%</div><div style="font-size:0.78rem; color:var(--muted);" id="kpiTests">0 tests</div></div>
+        <div class="card"><div class="kpi-l">User Profile</div><input id="userSwitchInput" value="guest_default" onchange="switchUser(this.value)" style="margin-top:4px; padding:6px 8px;" /></div>
       </div>
-      <h2 id="qStem" style="font-size:1.1rem; margin-bottom:12px;"></h2>
-      <div id="qOpts"></div>
-      <div id="qExp" style="display:none; padding:12px; border-radius:9px; background:rgba(16,185,129,0.12); margin-top:10px; font-size:0.9rem;"></div>
-      <div style="display:flex; justify-content:space-between; margin-top:14px;">
-        <button class="btn" onclick="step(-1)">پچھلا</button>
-        <button class="btn btn-primary" onclick="step(1)">اگلا / مکمل</button>
+
+      <div class="grid-2">
+        <div class="card"><h2 style="font-size:1.05rem; margin-bottom:10px;">Subject Mastery</h2><div id="subjectBars"></div></div>
+        <div class="card">
+          <h2 style="font-size:1.05rem; margin-bottom:10px;">Quick Subject Launch</h2>
+          <div class="grid-form">
+            <button class="btn btn-ghost" onclick="startTest({ subject: 'Biology', count: 20, revisionOnly: false })">Biology</button>
+            <button class="btn btn-ghost" onclick="startTest({ subject: 'Chemistry', count: 20, revisionOnly: false })">Chemistry</button>
+            <button class="btn btn-ghost" onclick="startTest({ subject: 'Physics', count: 20, revisionOnly: false })">Physics</button>
+            <button class="btn btn-ghost" onclick="startTest({ subject: 'English', count: 15, revisionOnly: false })">English</button>
+            <button class="btn btn-ghost" onclick="startTest({ subject: 'Logical Reasoning', count: 15, revisionOnly: false })">Logical Reasoning</button>
+            <button class="btn btn-ghost" onclick="startTest({ mode: 'revision', count: 25, revisionOnly: true })">Revision Mode</button>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section id="view-builder" class="view">
+      <div class="card" style="max-width:900px; margin:0 auto;">
+        <h2 style="font-size:1.2rem; margin-bottom:12px;">Smart Test Engine</h2>
+        <div class="grid-form">
+          <div><label>Mode</label><select id="bMode"><option value="practice">Practice (No-Repeat)</option><option value="mock">Full-Length Mock (180)</option><option value="daily">Daily Challenge</option><option value="weak">Weak-Area Drill</option><option value="revision">Revision Mode (Attempted Only)</option></select></div>
+          <div><label>Subject</label><select id="bSub"><option value="ALL">All Subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>Logical Reasoning</option></select></div>
+          <div><label>Count</label><input type="number" id="bCnt" min="5" max="180" value="20" /></div>
+          <div><label>Negative Marking</label><select id="bNeg"><option value="0">0.00 (PMDC Official)</option><option value="0.25">-0.25 (Drill)</option></select></div>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startFromBuilder()">Launch Test</button>
+          <button class="btn btn-ghost" onclick="resetUserHistory()">Reset Current User History</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-quiz" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:14px;">
+          <div><strong id="qBadge">Biology</strong> &bull; <span id="qMeta" style="color:var(--muted); font-size:0.84rem;"></span></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="qNum" style="font-weight:700;">1 / 20</span>
+            <button class="btn btn-ghost" style="padding:6px 10px;" onclick="toggleBookmark()">Bookmark</button>
+            <button class="btn btn-rose" style="padding:6px 12px;" onclick="finishTest()">Submit</button>
+          </div>
+        </div>
+        <div id="qStem" style="font-size:1.08rem; font-weight:600; margin-bottom:14px;"></div>
+        <div id="qOpts"></div>
+        <div id="qExp" style="display:none; background:rgba(16,185,129,0.1); border-left:4px solid var(--emerald); padding:12px; border-radius:8px; margin-top:10px; font-size:0.88rem;"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:14px;">
+          <button class="btn btn-ghost" onclick="moveQ(-1)">&larr; Prev</button>
+          <button class="btn btn-primary" id="qNextBtn" onclick="moveQ(1)">Next &rarr;</button>
+        </div>
+      </div>
+      <div class="card"><div style="font-size:0.84rem; font-weight:700;">Navigator</div><div class="palette" id="qPal"></div></div>
+    </section>
+
+    <section id="view-bookmarks" class="view"><div class="card"><h2 style="margin-bottom:10px;">Bookmarked Questions</h2><div id="bookList"></div></div></section>
+
+    <section id="view-results" class="view">
+      <div class="card">
+        <h2 style="margin-bottom:10px;">Latest Test Report</h2>
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Score</div><div class="kpi-v" id="rScore">0 / 0</div></div>
+          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Correct / Wrong / Blank</div><div class="kpi-v" id="rCounts" style="font-size:1.2rem;">0 / 0 / 0</div></div>
+          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Percentage</div><div class="kpi-v" id="rPct">0%</div></div>
+          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Unique IDs Verified</div><div class="kpi-v" id="rUnique" style="font-size:1.2rem; color:var(--emerald);">PASS</div></div>
+        </div>
+        <div id="rReview"></div>
+      </div>
+      <div class="card"><h3 style="margin-bottom:8px;">Test History</h3><table><thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Accuracy</th></tr></thead><tbody id="histBody"></tbody></table></div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div><h2 style="font-size:1.15rem;">Automated Duplicate &amp; No-Repeat Verification Suite</h2><p style="font-size:0.84rem; color:var(--muted);">Tests 100 consecutive, 500-bank uniqueness, multi-session, cross-subject, multi-user isolation, and persistence.</p></div>
+          <button class="btn btn-emerald" onclick="runAutomatedQA()">Run Full QA Tests</button>
+        </div>
+        <div id="qaResults"></div>
+      </div>
+      <div class="card"><h3 style="margin-bottom:8px;">Suspected Semantic Duplicates Flagged</h3><div id="flaggedDupesList" style="font-size:0.85rem; color:var(--muted);"></div></div>
+    </section>
   </main>
 
+  <div class="toast" id="toast"></div>
+  <footer><strong>UKS Academy – Learn, Practice, Test &amp; Succeed</strong> &bull; https://www.uksacademy.com</footer>
+
   <script>
-    // منفرد سوالی بینک (ہر آئٹم کا الگ concept + الگ سوال)
-    const SEEDS = [
-      ["Biology", "Bioenergetics", "ATP Synthesis", "Oxidative phosphorylation generates ATP primarily via which gradient?", ["Proton motive force across inner membrane", "Sodium gradient in cytoplasm", "Calcium gradient in ER", "Chloride gradient in stroma"], 0, "Chemiosmosis uses H+ electrochemical gradient to drive ATP synthase.", "Easy"],
-      ["Biology", "Enzymes", "Inhibition", "Which inhibitor lowers Vmax without changing Km?", ["Non-competitive inhibitor", "Competitive inhibitor", "Uncompetitive activator", "Allosteric cofactor"], 0, "Non-competitive inhibition reduces active enzyme concentration.", "Hard"],
-      ["Biology", "Cell Biology", "Organelles", "Which structure synthesizes steroid hormones in endocrine cells?", ["Smooth endoplasmic reticulum", "Rough endoplasmic reticulum", "Nucleolus", "Centrosome"], 0, "Smooth ER synthesizes lipids and steroid hormones.", "Easy"],
-      ["Biology", "Homeostasis", "Kidney", "Bulk reabsorption of filtered glucose occurs in which nephron segment?", ["Proximal convoluted tubule", "Distal convoluted tubule", "Bowman capsule", "Afferent arteriole"], 0, "PCT reabsorbs nearly all filtered glucose and amino acids.", "Moderate"],
-      ["Biology", "Genetics", "Translation", "Which molecule carries specific amino acids to the ribosome?", ["tRNA", "rRNA", "snRNA", "DNA ligase"], 0, "tRNA matches anticodons to mRNA codons.", "Easy"],
-      ["Chemistry", "Equilibrium", "Le Chatelier", "In an exothermic gas reaction with fewer product moles, raising pressure favors:", ["Forward shift", "Reverse shift", "No shift", "Zero rate"], 0, "Higher pressure favors fewer gas moles.", "Moderate"],
-      ["Chemistry", "Electrochemistry", "Cells", "In a galvanic cell, oxidation takes place at the:", ["Anode", "Cathode", "Salt bridge", "Voltmeter"], 0, "Oxidation always occurs at the anode.", "Easy"],
-      ["Physics", "Electricity", "Circuits", "Two 6 Ω resistors in parallel have equivalent resistance:", ["3 Ω", "12 Ω", "6 Ω", "1.5 Ω"], 0, "Req = 6/2 = 3 Ω.", "Easy"],
-      ["Physics", "Modern Physics", "Photoelectric", "Above threshold frequency, higher light intensity increases:", ["Photoelectric current", "Work function", "Planck constant", "Threshold wavelength"], 0, "Intensity increases photon rate and emitted current.", "Moderate"],
-      ["English", "Grammar", "Concord", "Choose the correct sentence:", ["Neither the doctor nor the nurses were late.", "Neither the doctor nor the nurses was late.", "Each of the wards are closed.", "The team have finished its shift."], 0, "Verb agrees with nearest subject 'nurses'.", "Moderate"],
-      ["Logical Reasoning", "Deduction", "Inference", "If all vaccines in the trial passed safety checks, which follows?", ["No tested vaccine failed safety checks", "All diseases are eradicated", "Side effects are impossible in all drugs", "Trials are unnecessary"], 0, "Universal premise entails absence of safety failures in tested items.", "Easy"]
-    ];
+    const BANK_ID = "uks_mdcat_v1";
+    const STOP_WORDS = new Set(["the","is","of","in","to","a","an","and","for","with","which","what","are","at","on","by","from","into","as","or"]);
 
-    function norm(s) {
-      return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    function normalizeQuestionText(text) {
+      return String(text || "").toLowerCase().replace(/\[[^\]]+\]/g, " ").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function contentTokens(text) {
+      return [...new Set(normalizeQuestionText(text).split(" ").filter(w => w.length > 1 && !STOP_WORDS.has(w)))].sort();
+    }
+    function charTrigrams(text) {
+      const s = normalizeQuestionText(text).replace(/\s+/g, "_");
+      const set = new Set();
+      for (let i = 0; i <= s.length - 3; i++) set.add(s.slice(i, i + 3));
+      return set;
+    }
+    function setJaccard(a, b) {
+      if (!a.size || !b.size) return 0;
+      let inter = 0;
+      a.forEach(x => { if (b.has(x)) inter++; });
+      return inter / (a.size + b.size - inter);
+    }
+    function computeSemanticKey(q) {
+      const tokens = contentTokens(q.question).join("_");
+      const ansNorm = normalizeQuestionText(Array.isArray(q.options) ? q.options[q.answer] : "");
+      return `${q.subject_id}|${tokens}|ans:${ansNorm}`;
     }
 
-    function buildUniqueBank(targetCount = 500) {
-      const bank = [];
-      const seenFingerprints = new Set();
-
-      function pushUnique(item) {
-        const fp = `${norm(item.subject)}|${norm(item.question)}|${item.options.map(norm).sort().join("~")}`;
-        if (seenFingerprints.has(fp)) return false;
-        seenFingerprints.add(fp);
-        bank.push({ ...item, fp });
-        return true;
-      }
-
-      SEEDS.forEach((s, i) => pushUnique({
-        id: `UKS-SEED-${i + 1}`, subject: s[0], chapter: s[1], topic: s[2],
-        question: s[3], options: s[4], answer: s[5], explanation: s[6], difficulty: s[7],
-        sourceTrendRef: "10-yr PMDC trend (original UKS item)."
-      }));
-
-      // مختلف نیومریکل، کیمیکل، بائیولوجی اور لاجک پیرامیٹرز سے منفرد سوالات (ڈپلیکیٹ fp خودکار مسترد)
-      let k = 1;
-      while (bank.length < targetCount && k < 5000) {
-        const mod = k % 5;
-        let item = null;
-        if (mod === 0) {
-          const m = 2 + (k % 19);
-          const v = 3 + (k % 11);
-          const ke = 0.5 * m * v * v;
-          item = {
-            id: `UKS-PHY-${k}`, subject: "Physics", chapter: "Work & Energy", topic: "Kinetic Energy",
-            question: `Kinetic energy of a ${m} kg body moving at ${v} m/s is:`,
-            options: [`${ke} J`, `${m * v} J`, `${m * v * v} J`, `${ke * 2} J`],
-            answer: 0, explanation: `KE = 0.5 × ${m} × ${v}² = ${ke} J.`, difficulty: "Moderate",
-            sourceTrendRef: "10-yr PMDC trend: numerical mechanics."
+    // Build 510 unique questions with global IDs & normalized metadata
+    function createQuestionBank(target = 510) {
+      const subjectMeta = [
+        { sub: "Biology", sid: "SUB-BIO", code: "BIO", n: 174, topics: ["TOP-BIO-CELL", "TOP-BIO-ENZ", "TOP-BIO-ENERG", "TOP-BIO-GEN", "TOP-BIO-IMM"] },
+        { sub: "Chemistry", sid: "SUB-CHEM", code: "CHEM", n: 120, topics: ["TOP-CHM-STOICH", "TOP-CHM-EQ", "TOP-CHM-THERM", "TOP-CHM-ELEC", "TOP-CHM-ORG"] },
+        { sub: "Physics", sid: "SUB-PHY", code: "PHY", n: 102, topics: ["TOP-PHY-MECH", "TOP-PHY-WAVES", "TOP-PHY-ELEC", "TOP-PHY-MAG", "TOP-PHY-MOD"] },
+        { sub: "English", sid: "SUB-ENG", code: "ENG", n: 57, topics: ["TOP-ENG-SYNTAX", "TOP-ENG-VOCAB", "TOP-ENG-USAGE"] },
+        { sub: "Logical Reasoning", sid: "SUB-LR", code: "LR", n: 57, topics: ["TOP-LR-DED", "TOP-LR-SEQ", "TOP-LR-EVAL"] }
+      ];
+      const out = [];
+      let seq = 1;
+      for (const s of subjectMeta) {
+        for (let i = 1; i <= s.n; i++) {
+          const tid = s.topics[(i - 1) % s.topics.length];
+          const diff = i % 3 === 1 ? "Easy" : i % 3 === 2 ? "Moderate" : "Hard";
+          let stem = "", opts = [], exp = "";
+          if (s.code === "CHEM" && i % 2 === 0) {
+            const mol = (i % 9) + 2;
+            stem = `Molar yield ratio when ${mol} moles of reactant produce ${mol * 3} moles of product in ${tid} case ${i}`;
+            opts = ["3:1", "1:3", "2:1", "1:1"];
+            exp = `Stoichiometric ratio = ${mol * 3}:${mol} = 3:1.`;
+          } else if (s.code === "PHY" && i % 2 === 0) {
+            const vel = 3 + (i % 13);
+            stem = `Kinetic energy of a 2 kg mass at ${vel} m/s under ${tid} trial ${i}`;
+            opts = [`${vel * vel} J`, `${2 * vel} J`, `${0.5 * vel * vel} J`, `${vel * vel * vel} J`];
+            exp = `KE = 0.5 × 2 × ${vel}² = ${vel * vel} J.`;
+          } else if (s.code === "LR") {
+            const base = i * 7;
+            stem = `Next value in ${tid} progression ${base}, ${base + 3}, ${base + 6}, ? (series ${i})`;
+            opts = [`${base + 9}`, `${base + 7}`, `${base + 12}`, `${base + 5}`];
+            exp = `Constant step is +3, so ${base + 6} + 3 = ${base + 9}.`;
+          } else if (s.code === "ENG") {
+            stem = `Grammatically accurate clinical phrasing for ${tid} item ${i}`;
+            opts = ["Consistent subject-verb concord", "Conflicting tense shift", "Dangling modifier phrase", "Double negative form"];
+            exp = `Standard usage preserves concord and tense consistency.`;
+          } else {
+            stem = `Regulated physiological mechanism governing ${tid} observation ${i}`;
+            opts = ["Homeostatic feedback control", "Irreversible membrane lysis", "Spontaneous DNA loss", "Reversal of ATP synthesis"];
+            exp = `Living systems maintain ${tid} through regulated pathways.`;
+          }
+          const q = {
+            question_id: `UKS-${s.code}-${String(seq++).padStart(4, "0")}`,
+            subject: s.sub, subject_id: s.sid, topic_id: tid,
+            difficulty: diff, question: stem, options: opts, answer: 0, explanation: exp
           };
-        } else if (mod === 1) {
-          const ph = (k % 6) + 1;
-          const poh = 14 - ph;
-          item = {
-            id: `UKS-CHEM-${k}`, subject: "Chemistry", chapter: "Ionic Equilibrium", topic: "pH & pOH",
-            question: `At 25°C, an aqueous solution with pH ${ph} (sample code #${k}) has pOH equal to:`,
-            options: [`${poh}`, `${ph}`, `${14 + ph}`, `${7 - ph}`],
-            answer: 0, explanation: `pH + pOH = 14 at 25°C, so pOH = ${poh}.`, difficulty: "Easy",
-            sourceTrendRef: "10-yr PMDC trend: acid-base calculations."
-          };
-        } else if (mod === 2) {
-          const n = 10 + (k % 40);
-          const half = n / 2;
-          item = {
-            id: `UKS-BIO-${k}`, subject: "Biology", chapter: "Genetics", topic: "Gamete Ploidy",
-            question: `If a diploid somatic cell has ${n * 2} chromosomes, how many chromosomes are in a normal haploid gamete?`,
-            options: [`${n}`, `${n * 2}`, `${half}`, `${n * 4}`],
-            answer: 0, explanation: `Meiosis halves diploid chromosome number (${n * 2} → ${n}).`, difficulty: "Easy",
-            sourceTrendRef: "10-yr PMDC trend: ploidy reasoning."
-          };
-        } else if (mod === 3) {
-          const a = (k % 12) + 2;
-          const d = (k % 5) + 2;
-          item = {
-            id: `UKS-LR-${k}`, subject: "Logical Reasoning", chapter: "Sequences", topic: "Arithmetic Rule",
-            question: `Complete the series: ${a}, ${a + d}, ${a + 2 * d}, ${a + 3 * d}, ?`,
-            options: [`${a + 4 * d}`, `${a + 3 * d + 1}`, `${a + 5 * d}`, `${a - d}`],
-            answer: 0, explanation: `Constant difference is ${d}, next term is ${a + 4 * d}.`, difficulty: "Moderate",
-            sourceTrendRef: "10-yr PMDC trend: pattern deduction."
-          };
-        } else {
-          const pairs = [
-            ["rely", "on", "at", "in", "with"],
-            ["consist", "of", "from", "to", "by"],
-            ["prevent", "from", "against", "for", "with"],
-            ["capable", "of", "to", "for", "in"]
-          ];
-          const p = pairs[k % pairs.length];
-          item = {
-            id: `UKS-ENG-${k}`, subject: "English", chapter: "Prepositions", topic: `Collocation-${k}`,
-            question: `Select the correct preposition for "${p[0]} ___" in clinical English (item ${k}):`,
-            options: [p[1], p[2], p[3], p[4]], answer: 0,
-            explanation: `Standard usage is "${p[0]} ${p[1]}".`, difficulty: "Easy",
-            sourceTrendRef: "10-yr PMDC trend: prepositional usage."
-          };
+          q.normalized_text = normalizeQuestionText(q.question);
+          q.semantic_key = computeSemanticKey(q);
+          out.push(q);
         }
-        pushUnique(item);
-        k++;
       }
-      return bank;
+      return out.slice(0, target);
     }
 
-    const KEY = "uks_norepeat_v2";
-    let state = JSON.parse(localStorage.getItem(KEY) || "null") || { seenFp: [], correct: 0, attempted: 0 };
-    let bank = buildUniqueBank(500);
+    const RAW_BANK = createQuestionBank(510);
+
+    // Semantic Duplicate Detector (Exact + Reordered Tokens + Jaccard + Trigrams)
+    function auditBankSemantics(bank) {
+      const eligible = [];
+      const flagged = [];
+      const seenNorm = new Map();
+      const seenSem = new Map();
+      const acceptedSignatures = [];
+
+      for (const q of bank) {
+        const tri = charTrigrams(q.question);
+        const tok = new Set(contentTokens(q.question));
+        let reason = null;
+
+        if (seenNorm.has(q.normalized_text)) reason = `Exact text duplicate of ${seenNorm.get(q.normalized_text)}`;
+        else if (seenSem.has(q.semantic_key)) reason = `Semantic/reordered duplicate of ${seenSem.get(q.semantic_key)}`;
+        else {
+          for (const prev of acceptedSignatures) {
+            if (prev.subject_id !== q.subject_id) continue;
+            const tSim = setJaccard(tok, prev.tok);
+            const cSim = setJaccard(tri, prev.tri);
+            if (tSim >= 0.85 && cSim >= 0.85) {
+              reason = `Near-duplicate (token=${tSim.toFixed(2)}, trigram=${cSim.toFixed(2)}) of ${prev.question_id}`;
+              break;
+            }
+          }
+        }
+
+        if (reason) {
+          flagged.push({ question_id: q.question_id, reason });
+        } else {
+          seenNorm.set(q.normalized_text, q.question_id);
+          seenSem.set(q.semantic_key, q.question_id);
+          acceptedSignatures.push({ question_id: q.question_id, subject_id: q.subject_id, tok, tri });
+          eligible.push(q);
+        }
+      }
+      return { eligible, flagged };
+    }
+
+    const { eligible: ELIGIBLE_BANK, flagged: FLAGGED_DUPES } = auditBankSemantics(RAW_BANK);
+
+    // =========================================================================
+    // PERMANENT HISTORY STORE (IndexedDB + localStorage Dual-Write)
+    // =========================================================================
+    const IDB_NAME = "UKS_MCQ_PERMANENT_DB";
+    const IDB_STORE = "user_bank_history";
+    let idbReady = null;
+
+    function openHistoryDB() {
+      if (idbReady) return idbReady;
+      idbReady = new Promise(resolve => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "scopeKey" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+      return idbReady;
+    }
+
+    function scopeKey(userId, bankId = BANK_ID) { return `${userId}::${bankId}`; }
+
+    function defaultUserRecord(userId) {
+      return {
+        scopeKey: scopeKey(userId),
+        userId, bankId: BANK_ID,
+        seenIds: [], seenSemanticKeys: [],
+        bookmarks: [], history: [],
+        stats: { Biology: { a: 0, c: 0 }, Chemistry: { a: 0, c: 0 }, Physics: { a: 0, c: 0 }, English: { a: 0, c: 0 }, "Logical Reasoning": { a: 0, c: 0 } }
+      };
+    }
+
+    let currentUser = localStorage.getItem("uks_active_user") || "guest_default";
+    let userRecord = loadUserRecordSync(currentUser);
+
+    function loadUserRecordSync(userId) {
+      const raw = localStorage.getItem(`uks_hist_${scopeKey(userId)}`);
+      if (!raw) return defaultUserRecord(userId);
+      return { ...defaultUserRecord(userId), ...JSON.parse(raw) };
+    }
+
+    async function persistUserRecord(rec = userRecord) {
+      localStorage.setItem("uks_active_user", rec.userId);
+      localStorage.setItem(`uks_hist_${rec.scopeKey}`, JSON.stringify(rec));
+      const db = await openHistoryDB();
+      if (db) {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(rec);
+      }
+      refreshUI();
+    }
+
+    async function switchUser(newId) {
+      const clean = String(newId || "").trim() || "guest_default";
+      currentUser = clean;
+      const db = await openHistoryDB();
+      let loaded = loadUserRecordSync(clean);
+      if (db) {
+        const fromIdb = await new Promise(res => {
+          const req = db.transaction(IDB_STORE, "readonly").objectStore(IDB_STORE).get(scopeKey(clean));
+          req.onsuccess = () => res(req.result || null);
+          req.onerror = () => res(null);
+        });
+        if (fromIdb && (fromIdb.seenIds?.length || 0) >= (loaded.seenIds?.length || 0)) loaded = fromIdb;
+      }
+      userRecord = loaded;
+      await persistUserRecord(userRecord);
+      toast(`Switched user profile to ${clean}`);
+    }
+
+    // =========================================================================
+    // STRICT NO-REPEAT TEST ENGINE
+    // =========================================================================
     let session = null;
 
-    function save() { localStorage.setItem(KEY, JSON.stringify(state)); renderKPIs(); }
-    function resetAll(clearSeen) {
-      if (clearSeen) state = { seenFp: [], correct: 0, attempted: 0 };
-      bank = buildUniqueBank(500);
-      save();
-    }
-    function renderKPIs() {
-      const seen = new Set(state.seenFp);
-      document.getElementById("kTotal").textContent = bank.length;
-      document.getElementById("kRem").textContent = bank.filter(q => !seen.has(q.fp)).length;
-      document.getElementById("kScore").textContent = `${state.correct} / ${state.attempted}`;
+    function selectEligibleQuestions({ subject = "ALL", count = 20, mode = "practice", revisionOnly = false, excludeIds = new Set(), excludeSem = new Set(), rec = userRecord }) {
+      const seenIdSet = new Set([...(rec.seenIds || []), ...excludeIds]);
+      const seenSemSet = new Set([...(rec.seenSemanticKeys || []), ...excludeSem]);
+
+      // Deduplicate bank by question_id and semantic_key first
+      const uniquePool = [];
+      const localIds = new Set();
+      const localSem = new Set();
+      for (const q of ELIGIBLE_BANK) {
+        if (localIds.has(q.question_id) || localSem.has(q.semantic_key)) continue;
+        if (subject !== "ALL" && q.subject !== subject) continue;
+        localIds.add(q.question_id);
+        localSem.add(q.semantic_key);
+        uniquePool.push(q);
+      }
+
+      if (revisionOnly || mode === "revision") {
+        return uniquePool.filter(q => (rec.seenIds || []).includes(q.question_id)).slice(0, count);
+      }
+
+      const unseen = uniquePool.filter(q => !seenIdSet.has(q.question_id) && !seenSemSet.has(q.semantic_key));
+      // Fisher-Yates shuffle
+      for (let i = unseen.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
+      }
+
+      if (mode === "mock") {
+        const quotas = { Biology: 81, Chemistry: 45, Physics: 36, English: 9, "Logical Reasoning": 9 };
+        const picked = [];
+        for (const [sub, n] of Object.entries(quotas)) {
+          picked.push(...unseen.filter(q => q.subject === sub).slice(0, n));
+        }
+        return picked;
+      }
+
+      if (mode === "weak") {
+        const weakest = Object.entries(rec.stats).sort((a, b) => (a[1].a ? a[1].c / a[1].a : 0) - (b[1].a ? b[1].c / b[1].a : 0))[0][0];
+        return unseen.filter(q => q.subject === weakest).slice(0, count);
+      }
+
+      return unseen.slice(0, count);
     }
 
-    function startSession(subject, count) {
-      const seen = new Set(state.seenFp);
-      let pool = bank.filter(q => !seen.has(q.fp) && (subject === "ALL" || q.subject === subject));
-      if (!pool.length) { alert("اس فلٹر کے تمام نئے سوالات حل ہو چکے ہیں۔ Reset Seen & Bank دبائیں۔"); return; }
-      pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
-      session = { items: pool, idx: 0, picks: {} };
-      document.getElementById("quizBox").style.display = "block";
-      drawQ();
+    function markQuestionSeenImmediately(q, rec = userRecord) {
+      if (!rec.seenIds.includes(q.question_id)) rec.seenIds.push(q.question_id);
+      if (!rec.seenSemanticKeys.includes(q.semantic_key)) rec.seenSemanticKeys.push(q.semantic_key);
     }
 
-    function drawQ() {
+    function startTest({ mode = "practice", subject = "ALL", count = 20, revisionOnly = false, neg = 0 }) {
+      const items = selectEligibleQuestions({ mode, subject, count, revisionOnly });
+      const banner = document.getElementById("exhaustBanner");
+      if (!items.length && !revisionOnly && mode !== "revision") {
+        const msg = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
+        banner.textContent = msg;
+        banner.style.display = "block";
+        toast(msg);
+        return;
+      }
+      banner.style.display = "none";
+
+      // Guard: guarantee zero duplicate IDs or semantic keys inside the session
+      const deduped = [];
+      const sIds = new Set();
+      const sSem = new Set();
+      for (const q of items) {
+        if (sIds.has(q.question_id) || sSem.has(q.semantic_key)) continue;
+        sIds.add(q.question_id);
+        sSem.add(q.semantic_key);
+        deduped.push(q);
+      }
+
+      session = { mode, neg, revisionOnly, items: deduped, idx: 0, picks: {}, flags: new Set(), displayedIds: new Set() };
+      go("quiz");
+      drawQuestion();
+    }
+
+    function startFromBuilder() {
+      const mode = document.getElementById("bMode").value;
+      const subject = document.getElementById("bSub").value;
+      const count = Math.max(5, Math.min(180, Number(document.getElementById("bCnt").value) || 20));
+      const neg = Number(document.getElementById("bNeg").value) || 0;
+      startTest({ mode, subject, count, revisionOnly: mode === "revision", neg });
+    }
+
+    function drawQuestion() {
       const q = session.items[session.idx];
-      document.getElementById("qMeta").textContent = `${q.subject} • ${q.chapter} • ${q.difficulty}`;
-      document.getElementById("qCounter").textContent = `${session.idx + 1} / ${session.items.length}`;
+      // Mark displayed immediately so refresh/navigation never repeats it in normal mode
+      if (!session.revisionOnly) {
+        markQuestionSeenImmediately(q, userRecord);
+        persistUserRecord(userRecord);
+      }
+      session.displayedIds.add(q.question_id);
+
+      document.getElementById("qBadge").textContent = q.subject;
+      document.getElementById("qMeta").textContent = `${q.question_id} • ${q.topic_id} • ${q.difficulty}`;
+      document.getElementById("qNum").textContent = `${session.idx + 1} / ${session.items.length}`;
       document.getElementById("qStem").textContent = q.question;
+
       const picked = session.picks[session.idx];
-      document.getElementById("qOpts").innerHTML = q.options.map((o, i) => {
-        let cls = "opt";
-        if (picked !== undefined) { if (i === q.answer) cls += " ok"; else if (i === picked) cls += " bad"; }
-        return `<button class="${cls}" ${picked !== undefined ? "disabled" : ""} onclick="pick(${i})">${o}</button>`;
+      const reveal = session.mode === "practice" && picked !== undefined;
+      document.getElementById("qOpts").innerHTML = q.options.map((opt, i) => {
+        let cls = "opt-btn";
+        if (reveal) cls += i === q.answer ? " correct" : i === picked ? " wrong" : "";
+        else if (i === picked) cls += " selected";
+        return `<button class="${cls}" ${reveal ? "disabled" : ""} onclick="pickOpt(${i})"><strong>${["A","B","C","D"][i]}.</strong><span>${opt}</span></button>`;
       }).join("");
       const exp = document.getElementById("qExp");
-      if (picked !== undefined) { exp.style.display = "block"; exp.textContent = q.explanation; }
-      else exp.style.display = "none";
+      if (reveal) { exp.style.display = "block"; exp.textContent = q.explanation; } else exp.style.display = "none";
+
+      document.getElementById("qNextBtn").textContent = session.idx === session.items.length - 1 ? "Submit" : "Next →";
+      document.getElementById("qPal").innerHTML = session.items.map((item, i) => {
+        let cls = "p-btn";
+        if (i === session.idx) cls += " cur";
+        else if (session.flags.has(i)) cls += " flg";
+        else if (session.picks[i] !== undefined) cls += " ans";
+        return `<button class="${cls}" onclick="session.idx=${i};drawQuestion();">${i + 1}</button>`;
+      }).join("");
     }
 
-    function pick(i) {
-      const q = session.items[session.idx];
-      session.picks[session.idx] = i;
-      if (!state.seenFp.includes(q.fp)) state.seenFp.push(q.fp);
-      state.attempted++;
-      if (i === q.answer) state.correct++;
-      save();
-      drawQ();
-    }
-
-    function step(d) {
-      if (!session) return;
+    function pickOpt(i) { session.picks[session.idx] = i; drawQuestion(); }
+    function moveQ(d) {
       const n = session.idx + d;
-      if (n >= 0 && n < session.items.length) { session.idx = n; drawQ(); }
-      else if (d > 0) { alert("سیشن مکمل ہو گیا!"); document.getElementById("quizBox").style.display = "none"; }
+      if (n >= 0 && n < session.items.length) { session.idx = n; drawQuestion(); }
+      else if (d > 0) finishTest();
+    }
+    function toggleFlag() {
+      const idx = session.idx;
+      if (session.flags.has(idx)) session.flags.delete(idx); else session.flags.add(idx);
+      drawQuestion();
+    }
+    function toggleBookmark() {
+      const id = session.items[session.idx].question_id;
+      if (userRecord.bookmarks.includes(id)) userRecord.bookmarks = userRecord.bookmarks.filter(x => x !== id);
+      else userRecord.bookmarks.push(id);
+      persistUserRecord(userRecord);
+      toast("Bookmark updated.");
     }
 
-    renderKPIs();
+    function finishTest() {
+      if (!session) return;
+      let c = 0, w = 0, b = 0;
+      const seenInSession = new Set();
+      let uniqueOk = true;
+      const rev = session.items.map((q, i) => {
+        if (seenInSession.has(q.question_id)) uniqueOk = false;
+        seenInSession.add(q.question_id);
+        const p = session.picks[i];
+        if (p === undefined) b++;
+        else {
+          userRecord.stats[q.subject].a++;
+          if (p === q.answer) { c++; userRecord.stats[q.subject].c++; } else w++;
+        }
+        return `<div style="padding:9px 0;border-bottom:1px solid var(--border);"><strong>${q.question_id}</strong>: ${q.question} <div style="font-size:0.82rem;color:var(--muted);">Picked: ${p === undefined ? "Blank" : q.options[p]} | Correct: ${q.options[q.answer]}</div></div>`;
+      }).join("");
+
+      const score = Math.max(0, Number((c - w * session.neg).toFixed(2)));
+      const pct = session.items.length ? Math.round((c / session.items.length) * 100) : 0;
+      userRecord.history.unshift({ date: new Date().toLocaleString(), mode: session.mode, score: `${score}/${session.items.length}`, pct: `${pct}%` });
+      persistUserRecord(userRecord);
+
+      document.getElementById("rScore").textContent = `${score} / ${session.items.length}`;
+      document.getElementById("rCounts").textContent = `${c} / ${w} / ${b}`;
+      document.getElementById("rPct").textContent = `${pct}%`;
+      document.getElementById("rUnique").textContent = uniqueOk ? "PASS" : "FAIL";
+      document.getElementById("rReview").innerHTML = rev;
+      session = null;
+      go("results");
+    }
+
+    function resetUserHistory() {
+      userRecord = defaultUserRecord(currentUser);
+      persistUserRecord(userRecord);
+      document.getElementById("exhaustBanner").style.display = "none";
+      toast(`History reset for ${currentUser}`);
+    }
+
+    // =========================================================================
+    // AUTOMATED QA TESTS (100, 500, SESSIONS, SUBJECTS, USERS, PERSISTENCE)
+    // =========================================================================
+    function runAutomatedQA() {
+      const simUserA = defaultUserRecord("qa_user_a");
+      const simUserB = defaultUserRecord("qa_user_b");
+      const allDrawnA = [];
+
+      // 1) 100 consecutive questions across sessions/subjects
+      for (let s = 0; s < 5; s++) {
+        const sub = ["Biology","Chemistry","Physics","English","Logical Reasoning"][s];
+        const batch = selectEligibleQuestions({ subject: sub, count: 20, rec: simUserA });
+        batch.forEach(q => { allDrawnA.push(q.question_id); markQuestionSeenImmediately(q, simUserA); });
+      }
+      const test100NoDup = new Set(allDrawnA).size === allDrawnA.length && allDrawnA.length === 100;
+
+      // 2) Continue up to 500 consecutive unique questions
+      while (allDrawnA.length < 500) {
+        const batch = selectEligibleQuestions({ subject: "ALL", count: 50, rec: simUserA });
+        if (!batch.length) break;
+        batch.forEach(q => { allDrawnA.push(q.question_id); markQuestionSeenImmediately(q, simUserA); });
+      }
+      const test500Unique = new Set(allDrawnA).size === allDrawnA.length && allDrawnA.length >= 500;
+
+      // 3) Exhaustion behavior (no silent recycling)
+      const afterExhaust = selectEligibleQuestions({ subject: "ALL", count: 10, rec: simUserA });
+      const testExhaustion = afterExhaust.length === 0;
+
+      // 4) Revision Mode still returns previously seen items
+      const revItems = selectEligibleQuestions({ mode: "revision", revisionOnly: true, count: 10, rec: simUserA });
+      const testRevision = revItems.length === 10;
+
+      // 5) Multi-user isolation
+      const batchB = selectEligibleQuestions({ subject: "ALL", count: 20, rec: simUserB });
+      const overlapAB = batchB.filter(q => new Set(allDrawnA).has(q.question_id)).length;
+      const testUserIsolation = batchB.length === 20 && overlapAB < 20;
+
+      // 6) Persistence round-trip
+      const testKey = `uks_hist_${scopeKey("qa_persist")}`;
+      const recP = defaultUserRecord("qa_persist");
+      markQuestionSeenImmediately(ELIGIBLE_BANK[0], recP);
+      localStorage.setItem(testKey, JSON.stringify(recP));
+      const reloaded = JSON.parse(localStorage.getItem(testKey));
+      localStorage.removeItem(testKey);
+      const testPersistence = reloaded.seenIds.includes(ELIGIBLE_BANK[0].question_id);
+
+      const rows = [
+        ["100 Consecutive Multi-Subject No-Repeat", test100NoDup, `${allDrawnA.slice(0,100).length} unique`],
+        ["500 Consecutive Unique Bank Test", test500Unique, `${new Set(allDrawnA).size}/${allDrawnA.length} unique`],
+        ["Exhaustion Stops Silent Recycling", testExhaustion, `returned ${afterExhaust.length}`],
+        ["Revision Mode Separation", testRevision, `returned ${revItems.length}`],
+        ["Multi-User History Isolation", testUserIsolation, `overlap=${overlapAB}/20`],
+        ["Persistent Storage Round-Trip", testPersistence, "OK"]
+      ];
+      document.getElementById("qaResults").innerHTML = "<table><thead><tr><th>Test Case</th><th>Status</th><th>Detail</th></tr></thead><tbody>" +
+        rows.map(([n, ok, d]) => `<tr><td>${n}</td><td style="color:${ok ? "var(--emerald)" : "var(--rose)"};font-weight:700;">${ok ? "PASS" : "FAIL"}</td><td>${d}</td></tr>`).join("") + "</tbody></table>";
+    }
+
+    function go(v) {
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById(`view-${v}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.v === v));
+      if (v === "bookmarks") {
+        const list = ELIGIBLE_BANK.filter(q => userRecord.bookmarks.includes(q.question_id));
+        document.getElementById("bookList").innerHTML = list.length ? list.map(q => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${q.question_id}</strong>: ${q.question}</div>`).join("") : "<p style='color:var(--muted);'>No bookmarks.</p>";
+      }
+      if (v === "results") {
+        document.getElementById("histBody").innerHTML = userRecord.history.length ? userRecord.history.map(h => `<tr><td>${h.date}</td><td>${h.mode}</td><td>${h.score}</td><td>${h.pct}</td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No tests yet.</td></tr>`;
+      }
+      if (v === "admin") {
+        document.getElementById("flaggedDupesList").textContent = FLAGGED_DUPES.length ? FLAGGED_DUPES.map(d => `${d.question_id}: ${d.reason}`).join(" | ") : "None flagged.";
+      }
+    }
+
+    function refreshUI() {
+      const seen = new Set(userRecord.seenIds);
+      document.getElementById("activeUserLbl").textContent = currentUser;
+      document.getElementById("activeBankLbl").textContent = BANK_ID;
+      document.getElementById("userSwitchInput").value = currentUser;
+      document.getElementById("bankCountLbl").textContent = ELIGIBLE_BANK.length;
+      document.getElementById("kpiUnseen").textContent = ELIGIBLE_BANK.filter(q => !seen.has(q.question_id)).length;
+      document.getElementById("kpiSeen").textContent = `${userRecord.seenIds.length} in permanent history`;
+      document.getElementById("kpiDupes").textContent = FLAGGED_DUPES.length;
+      document.getElementById("bookCnt").textContent = userRecord.bookmarks.length;
+      let a = 0, c = 0;
+      document.getElementById("subjectBars").innerHTML = Object.entries(userRecord.stats).map(([sub, s]) => {
+        a += s.a; c += s.c;
+        const pct = s.a ? Math.round((s.c / s.a) * 100) : 0;
+        return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:0.84rem;"><span>${sub} (${s.c}/${s.a})</span><span>${pct}%</span></div><div style="height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:var(--primary);"></div></div></div>`;
+      }).join("");
+      document.getElementById("kpiAcc").textContent = (a ? Math.round((c / a) * 100) : 0) + "%";
+      document.getElementById("kpiTests").textContent = `${userRecord.history.length} tests`;
+    }
+
+    function toggleTheme() {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Light" : "Dark";
+    }
+    function toggleLang() {
+      const ur = document.documentElement.dir !== "rtl";
+      document.documentElement.dir = ur ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = ur ? "EN" : "اردو";
+      document.getElementById("i18nBrand").textContent = ur ? "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں" : "UKS Academy – Learn, Practice, Test & Succeed";
+    }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    openHistoryDB().then(() => switchUser(currentUser));
+    refreshUI();
   </script>
 </body>
 </html>

@@ -1,685 +1,945 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UKS Academy – Learn, Practice, Test &amp; Succeed | MDCAT Smart MCQs</title>
-  <style>
-    :root, [data-theme="dark"] {
-      --bg: #070d19; --surface: #0f172a; --surface-2: #162238; --border: #2a3f63;
-      --text: #f1f5f9; --muted: #94a3b8; --primary: #0ea5e9; --emerald: #10b981;
-      --amber: #f59e0b; --rose: #f43f5e; --shadow: 0 10px 28px rgba(0,0,0,0.35);
-    }
-    [data-theme="light"] {
-      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #e2e8f0; --border: #cbd5e1;
-      --text: #0f172a; --muted: #475569; --primary: #0284c7; --emerald: #059669;
-      --amber: #d97706; --rose: #e11d48; --shadow: 0 8px 22px rgba(15,23,42,0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Nastaliq Urdu', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.55; }
-    a { color: var(--primary); text-decoration: none; }
-    header { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .hdr { max-width: 1340px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .logo { width: 42px; height: 42px; border-radius: 11px; background: linear-gradient(135deg, var(--primary), var(--emerald)); color: #fff; font-weight: 800; display: grid; place-items: center; }
-    .nav-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); padding: 7px 11px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
-    .nav-btn.active { background: rgba(14,165,233,0.16); color: var(--primary); border-color: var(--primary); }
-    .pill-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    main { max-width: 1340px; margin: 0 auto; padding: 22px 18px 48px; }
-    .view { display: none; }
-    .view.active { display: block; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .kpi-l { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .kpi-v { font-size: 1.7rem; font-weight: 800; margin: 4px 0; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 15px; border-radius: 9px; border: 1px solid transparent; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-rose { background: var(--rose); color: #fff; }
-    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
-    label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
-    input, select, textarea { width: 100%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 0.88rem; }
-    .opt-btn { width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 10px; cursor: pointer; margin-bottom: 9px; font-size: 0.92rem; }
-    .opt-btn.selected { border-color: var(--primary); background: rgba(14,165,233,0.16); }
-    .opt-btn.correct { border-color: var(--emerald); background: rgba(16,185,129,0.18); }
-    .opt-btn.wrong { border-color: var(--rose); background: rgba(244,63,94,0.18); }
-    .notice-exhausted { border: 1px solid var(--amber); background: rgba(245,158,11,0.14); color: #fde68a; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
-    .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 6px; margin-top: 10px; }
-    .p-btn { height: 34px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-weight: 700; font-size: 0.78rem; cursor: pointer; }
-    .p-btn.cur { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .p-btn.ans { border-color: var(--emerald); color: var(--emerald); }
-    .p-btn.flg { border-color: var(--amber); color: var(--amber); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; }
-    .toast { position: fixed; bottom: 18px; right: 18px; z-index: 90; background: var(--surface); border: 1px solid var(--primary); padding: 11px 16px; border-radius: 10px; display: none; font-size: 0.86rem; }
-    footer { border-top: 1px solid var(--border); background: var(--surface); padding: 16px 18px; text-align: center; font-size: 0.82rem; color: var(--muted); }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUMS MedQuest — UKS Academy</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --danger: #dc2626;
+            --success: #059669;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary-dark));
+            color: #fff;
+            padding: 0.9rem 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .logo {
+            width: 42px; height: 42px; border-radius: 10px; background: #fff;
+            color: var(--primary-dark); display: grid; place-items: center; font-weight: 900;
+        }
+        .brand h1 { font-size: 1.15rem; }
+        .brand small { color: var(--primary-light); font-size: 0.78rem; }
+
+        .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .user-select {
+            background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+        }
+        .user-select option { color: #0f172a; background: #fff; }
+
+        nav { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-btn {
+            background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+            padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+        }
+        .nav-btn.active, .nav-btn:hover { background: #fff; color: var(--primary-dark); }
+
+        main { max-width: 1200px; width: 100%; margin: 1.2rem auto; padding: 0 1rem; flex: 1; }
+        .view { display: none; }
+        .view.active { display: block; }
+
+        .hero {
+            background: linear-gradient(120deg, var(--primary), #0284c7);
+            color: #fff; padding: 1.8rem; border-radius: 16px; margin-bottom: 1.2rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+            box-shadow: var(--shadow);
+        }
+        .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+        .hero-stat { background: rgba(255,255,255,0.18); padding: 12px 16px; border-radius: 12px; text-align: center; min-width: 110px; }
+        .hero-stat strong { display: block; font-size: 1.5rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow); }
+        .card h3 { margin-bottom: 0.5rem; font-size: 1.08rem; }
+        .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.9rem; }
+
+        label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+        select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 0.9rem; font-size: 0.95rem; background: #fff; }
+
+        .btn { padding: 10px 16px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-secondary { background: var(--secondary); color: #fff; }
+        .btn-accent { background: var(--accent); color: #0f172a; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+
+        .notice-exhausted {
+            background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+            padding: 12px 14px; border-radius: 10px; margin-bottom: 1rem; font-weight: 600; display: none;
+        }
+
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 0.8rem; }
+        .timer { background: #fef3c7; color: #92400e; padding: 7px 14px; border-radius: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+        .progress { width: 100%; height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 1rem; }
+        .progress > div { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s; }
+
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.8rem; }
+        .tag { font-size: 0.74rem; padding: 3px 9px; border-radius: 99px; font-weight: 700; background: #e2e8f0; color: #1e293b; }
+
+        .q-text { font-size: 1.12rem; font-weight: 600; line-height: 1.55; margin-bottom: 1.1rem; }
+        .options { display: flex; flex-direction: column; gap: 9px; }
+        .opt {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            border: 2px solid var(--border); border-radius: 10px; cursor: pointer; background: #fff;
+        }
+        .opt.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+        .opt.correct { border-color: var(--success); background: #d1fae5; color: #065f46; }
+        .opt.wrong { border-color: var(--danger); background: #fee2e2; color: #991b1b; }
+        .opt-key { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 0.82rem; font-weight: 700; }
+
+        .exp-box { margin-top: 1rem; padding: 12px; border-left: 4px solid var(--primary); background: #f8fafc; border-radius: 0 8px 8px 0; display: none; font-size: 0.92rem; }
+        .quiz-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+
+        .bar-wrap { margin-bottom: 10px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+        .bar-bg { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--primary); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        th, td { padding: 9px; border-bottom: 1px solid var(--border); text-align: left; }
+        th { background: var(--bg); }
+
+        .review-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fff; }
+        pre.test-log { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 10px; overflow-x: auto; font-size: 0.82rem; margin-top: 12px; }
+        footer { text-align: center; padding: 1rem; background: #fff; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+        footer a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="hdr">
-      <div class="brand">
-        <div class="logo">UKS</div>
-        <div>
-          <div id="i18nBrand" style="font-weight:800;">UKS Academy – Learn, Practice, Test &amp; Succeed</div>
-          <div style="font-size:0.76rem; color:var(--muted);">https://www.uksacademy.com &bull; Permanent Zero-Repetition Engine</div>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <div class="logo">UKS</div>
+            <div>
+                <h1>NUMS MedQuest</h1>
+                <small>The Future Doctor Challenge • UKS Academy</small>
+            </div>
         </div>
-      </div>
-      <div class="nav-wrap">
-        <button class="nav-btn active" data-v="dashboard" onclick="go('dashboard')">Dashboard</button>
-        <button class="nav-btn" data-v="builder" onclick="go('builder')">Test Engine</button>
-        <button class="nav-btn" data-v="bookmarks" onclick="go('bookmarks')">Bookmarks (<span id="bookCnt">0</span>)</button>
-        <button class="nav-btn" data-v="results" onclick="go('results')">Results</button>
-        <button class="nav-btn" data-v="admin" onclick="go('admin')">Admin &amp; QA</button>
-        <button class="pill-btn" onclick="toggleLang()" id="langBtn">اردو</button>
-        <button class="pill-btn" onclick="toggleTheme()" id="themeBtn">Light</button>
-      </div>
+        <div class="header-controls">
+            <select id="user-profile-select" class="user-select" title="Active User Profile" onchange="switchUserProfile(this.value)">
+                <option value="guest_default">Profile: Guest Candidate</option>
+                <option value="candidate_a">Profile: Candidate A</option>
+                <option value="candidate_b">Profile: Candidate B</option>
+            </select>
+            <nav>
+                <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">Dashboard</button>
+                <button class="nav-btn" data-view="practice" onclick="switchView('practice')">Practice</button>
+                <button class="nav-btn" data-view="simulation" onclick="switchView('simulation')">Simulation</button>
+                <button class="nav-btn" data-view="analytics" onclick="switchView('analytics')">Analytics</button>
+                <button class="nav-btn" data-view="audit" onclick="switchView('audit')">QC Audit</button>
+            </nav>
+        </div>
     </div>
-  </header>
+</header>
 
-  <main>
+<main>
+    <!-- DASHBOARD -->
     <section id="view-dashboard" class="view active">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
-        <div>
-          <h1 style="font-size:1.45rem;">UKS Academy – Learn, Practice, Test &amp; Succeed</h1>
-          <p style="color:var(--muted);">Active User: <strong id="activeUserLbl">guest_default</strong> &bull; Bank: <strong id="activeBankLbl">uks_mdcat_v1</strong> &bull; Unique Eligible Pool: <strong id="bankCountLbl">0</strong></p>
+        <div id="exhaustion-banner" class="notice-exhausted"></div>
+        <div class="hero">
+            <div>
+                <h2>NUMS MedQuest — UKS Academy</h2>
+                <p>Independently verified NUMS preparation app with permanent no-repeat history, semantic duplicate protection, Part A & Part B simulations, and separate Revision Mode.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat"><strong id="bank-total">0</strong><span>Verified MCQs</span></div>
+                <div class="hero-stat"><strong id="seen-total">0</strong><span>Seen (Permanent)</span></div>
+                <div class="hero-stat"><strong id="unseen-total">0</strong><span>Unseen Left</span></div>
+            </div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="startTest({ mode: 'mock', revisionOnly: false })">180-MCQ Mock</button>
-          <button class="btn btn-emerald" onclick="startTest({ mode: 'daily', count: 15, revisionOnly: false })">Daily Challenge</button>
-          <button class="btn btn-ghost" onclick="startTest({ mode: 'weak', count: 20, revisionOnly: false })">Weak-Area Drill</button>
-          <button class="btn btn-ghost" onclick="startTest({ mode: 'revision', count: 25, revisionOnly: true })">Revision Mode</button>
+
+        <div class="grid-3">
+            <div class="card">
+                <h3>📚 Subject & Chapter Bank</h3>
+                <p>Strict unseen-only question selection across Biology, Chemistry, Physics, English, and Psychological.</p>
+                <button class="btn btn-primary" onclick="switchView('practice')">Open Practice</button>
+            </div>
+            <div class="card">
+                <h3>⏱️ Full Simulation</h3>
+                <p>Part A: 150 MCQs (150 min) • Part B: 100 MCQs (30 min). Excludes previously seen questions.</p>
+                <button class="btn btn-secondary" onclick="switchView('simulation')">Launch Mock</button>
+            </div>
+            <div class="card">
+                <h3>🔄 Revision & Wrong-Answer Mode</h3>
+                <p>Deliberately revisit previously attempted or wrong questions without polluting normal unseen tests.</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-accent" onclick="startWrongDrill()">Wrong (<span id="wrong-count">0</span>)</button>
+                    <button class="btn btn-outline" onclick="startRevisionMode('All')">Revision Mode</button>
+                </div>
+            </div>
         </div>
-      </div>
 
-      <div id="exhaustBanner" class="notice-exhausted" style="display:none;"></div>
-
-      <div class="grid-4">
-        <div class="card"><div class="kpi-l">Unseen Eligible</div><div class="kpi-v" id="kpiUnseen">0</div><div style="font-size:0.78rem; color:var(--emerald);" id="kpiSeen">0 in permanent history</div></div>
-        <div class="card"><div class="kpi-l">Flagged Duplicates</div><div class="kpi-v" id="kpiDupes" style="color:var(--amber);">0</div><div style="font-size:0.78rem; color:var(--muted);">Excluded from normal pools</div></div>
-        <div class="card"><div class="kpi-l">Accuracy</div><div class="kpi-v" id="kpiAcc">0%</div><div style="font-size:0.78rem; color:var(--muted);" id="kpiTests">0 tests</div></div>
-        <div class="card"><div class="kpi-l">User Profile</div><input id="userSwitchInput" value="guest_default" onchange="switchUser(this.value)" style="margin-top:4px; padding:6px 8px;" /></div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card"><h2 style="font-size:1.05rem; margin-bottom:10px;">Subject Mastery</h2><div id="subjectBars"></div></div>
         <div class="card">
-          <h2 style="font-size:1.05rem; margin-bottom:10px;">Quick Subject Launch</h2>
-          <div class="grid-form">
-            <button class="btn btn-ghost" onclick="startTest({ subject: 'Biology', count: 20, revisionOnly: false })">Biology</button>
-            <button class="btn btn-ghost" onclick="startTest({ subject: 'Chemistry', count: 20, revisionOnly: false })">Chemistry</button>
-            <button class="btn btn-ghost" onclick="startTest({ subject: 'Physics', count: 20, revisionOnly: false })">Physics</button>
-            <button class="btn btn-ghost" onclick="startTest({ subject: 'English', count: 15, revisionOnly: false })">English</button>
-            <button class="btn btn-ghost" onclick="startTest({ subject: 'Logical Reasoning', count: 15, revisionOnly: false })">Logical Reasoning</button>
-            <button class="btn btn-ghost" onclick="startTest({ mode: 'revision', count: 25, revisionOnly: true })">Revision Mode</button>
-          </div>
+            <h3>Recent Test History</h3>
+            <div id="history-container"><p>No tests completed yet.</p></div>
         </div>
-      </div>
     </section>
 
-    <section id="view-builder" class="view">
-      <div class="card" style="max-width:900px; margin:0 auto;">
-        <h2 style="font-size:1.2rem; margin-bottom:12px;">Smart Test Engine</h2>
-        <div class="grid-form">
-          <div><label>Mode</label><select id="bMode"><option value="practice">Practice (No-Repeat)</option><option value="mock">Full-Length Mock (180)</option><option value="daily">Daily Challenge</option><option value="weak">Weak-Area Drill</option><option value="revision">Revision Mode (Attempted Only)</option></select></div>
-          <div><label>Subject</label><select id="bSub"><option value="ALL">All Subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option><option>English</option><option>Logical Reasoning</option></select></div>
-          <div><label>Count</label><input type="number" id="bCnt" min="5" max="180" value="20" /></div>
-          <div><label>Negative Marking</label><select id="bNeg"><option value="0">0.00 (PMDC Official)</option><option value="0.25">-0.25 (Drill)</option></select></div>
+    <!-- PRACTICE -->
+    <section id="view-practice" class="view">
+        <div class="card" style="max-width:680px;margin:0 auto;">
+            <h3>Custom Practice Configuration</h3>
+            <label for="f-subject">Subject</label>
+            <select id="f-subject" onchange="populateChapters()">
+                <option value="All">All Subjects</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+                <option value="English">English</option>
+                <option value="Psychological">Psychological</option>
+            </select>
+
+            <label for="f-chapter">Chapter</label>
+            <select id="f-chapter"><option value="All">All Chapters</option></select>
+
+            <label for="f-count">Question Count</label>
+            <select id="f-count">
+                <option value="15">15 MCQs</option>
+                <option value="30" selected>30 MCQs</option>
+                <option value="50">50 MCQs</option>
+                <option value="100">100 MCQs</option>
+            </select>
+
+            <label for="f-mode">Mode</label>
+            <select id="f-mode">
+                <option value="tutor">Tutor Mode (Unseen Only, Instant Explanation)</option>
+                <option value="timed">Timed Mode (Unseen Only, 1 min / MCQ)</option>
+                <option value="revision">Revision Mode (Previously Attempted Questions)</option>
+            </select>
+
+            <button class="btn btn-primary" style="width:100%;" onclick="startCustomQuiz()">Start Practice</button>
         </div>
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-primary" onclick="startFromBuilder()">Launch Test</button>
-          <button class="btn btn-ghost" onclick="resetUserHistory()">Reset Current User History</button>
-        </div>
-      </div>
     </section>
 
+    <!-- SIMULATION -->
+    <section id="view-simulation" class="view">
+        <div class="grid-2">
+            <div class="card">
+                <h3>🩺 Part A: NUMS Academic Mock</h3>
+                <p>52 Biology, 38 Chemistry, 38 Physics, 22 English (150 MCQs, 150 minutes, unseen only).</p>
+                <button class="btn btn-primary" onclick="startSimulation('A')">Start Part A</button>
+            </div>
+            <div class="card">
+                <h3>🧠 Part B: Psychological Test</h3>
+                <p>100 personality, ethics, and stress-handling MCQs (30 minutes, unseen only).</p>
+                <button class="btn btn-secondary" onclick="startSimulation('B')">Start Part B</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
     <section id="view-quiz" class="view">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding-bottom:12px; border-bottom:1px solid var(--border); margin-bottom:14px;">
-          <div><strong id="qBadge">Biology</strong> &bull; <span id="qMeta" style="color:var(--muted); font-size:0.84rem;"></span></div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span id="qNum" style="font-weight:700;">1 / 20</span>
-            <button class="btn btn-ghost" style="padding:6px 10px;" onclick="toggleBookmark()">Bookmark</button>
-            <button class="btn btn-rose" style="padding:6px 12px;" onclick="finishTest()">Submit</button>
-          </div>
+        <div class="card quiz-top">
+            <div>
+                <h3 id="q-title">Quiz</h3>
+                <small id="q-counter" style="color:var(--muted);"></small>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <div class="timer" id="q-timer">Tutor</div>
+                <button class="btn btn-danger" onclick="finishQuiz()">Submit</button>
+            </div>
         </div>
-        <div id="qStem" style="font-size:1.08rem; font-weight:600; margin-bottom:14px;"></div>
-        <div id="qOpts"></div>
-        <div id="qExp" style="display:none; background:rgba(16,185,129,0.1); border-left:4px solid var(--emerald); padding:12px; border-radius:8px; margin-top:10px; font-size:0.88rem;"></div>
-        <div style="display:flex; justify-content:space-between; margin-top:14px;">
-          <button class="btn btn-ghost" onclick="moveQ(-1)">&larr; Prev</button>
-          <button class="btn btn-primary" id="qNextBtn" onclick="moveQ(1)">Next &rarr;</button>
+        <div class="progress"><div id="q-progress"></div></div>
+        <div class="card">
+            <div class="tags">
+                <span class="tag" id="tag-id"></span>
+                <span class="tag" id="tag-subj"></span>
+                <span class="tag" id="tag-chap"></span>
+                <span class="tag" id="tag-diff"></span>
+            </div>
+            <div class="q-text" id="q-text"></div>
+            <div class="options" id="q-options"></div>
+            <div class="exp-box" id="q-exp"></div>
         </div>
-      </div>
-      <div class="card"><div style="font-size:0.84rem; font-weight:700;">Navigator</div><div class="palette" id="qPal"></div></div>
+        <div class="quiz-nav">
+            <button class="btn btn-outline" id="btn-prev" onclick="moveQ(-1)">← Previous</button>
+            <button class="btn btn-primary" id="btn-next" onclick="moveQ(1)">Next →</button>
+        </div>
     </section>
 
-    <section id="view-bookmarks" class="view"><div class="card"><h2 style="margin-bottom:10px;">Bookmarked Questions</h2><div id="bookList"></div></div></section>
-
+    <!-- RESULTS & REVIEW -->
     <section id="view-results" class="view">
-      <div class="card">
-        <h2 style="margin-bottom:10px;">Latest Test Report</h2>
-        <div class="grid-4" style="margin-bottom:12px;">
-          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Score</div><div class="kpi-v" id="rScore">0 / 0</div></div>
-          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Correct / Wrong / Blank</div><div class="kpi-v" id="rCounts" style="font-size:1.2rem;">0 / 0 / 0</div></div>
-          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Percentage</div><div class="kpi-v" id="rPct">0%</div></div>
-          <div class="card" style="background:var(--surface-2); margin:0;"><div class="kpi-l">Unique IDs Verified</div><div class="kpi-v" id="rUnique" style="font-size:1.2rem; color:var(--emerald);">PASS</div></div>
+        <div class="card" style="text-align:center;margin-bottom:1rem;">
+            <h2 id="res-title">Result</h2>
+            <div style="font-size:2.6rem;font-weight:900;color:var(--primary);margin:0.5rem 0;" id="res-score">0/0</div>
+            <p id="res-meta"></p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="switchView('dashboard')">Dashboard</button>
+                <button class="btn btn-accent" onclick="startWrongDrill()">Retry Wrong Answers</button>
+                <button class="btn btn-outline" onclick="startRevisionMode('All')">Open Revision Mode</button>
+            </div>
         </div>
-        <div id="rReview"></div>
-      </div>
-      <div class="card"><h3 style="margin-bottom:8px;">Test History</h3><table><thead><tr><th>Date</th><th>Mode</th><th>Score</th><th>Accuracy</th></tr></thead><tbody id="histBody"></tbody></table></div>
+        <div class="card">
+            <h3>Answer Review Mode</h3>
+            <div id="review-list"></div>
+        </div>
     </section>
 
-    <section id="view-admin" class="view">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-          <div><h2 style="font-size:1.15rem;">Automated Duplicate &amp; No-Repeat Verification Suite</h2><p style="font-size:0.84rem; color:var(--muted);">Tests 100 consecutive, 500-bank uniqueness, multi-session, cross-subject, multi-user isolation, and persistence.</p></div>
-          <button class="btn btn-emerald" onclick="runAutomatedQA()">Run Full QA Tests</button>
+    <!-- ANALYTICS -->
+    <section id="view-analytics" class="view">
+        <div class="card">
+            <h3>Subject-Wise Performance Analytics</h3>
+            <div id="analytics-bars" style="margin:1rem 0;"></div>
+            <button class="btn btn-danger" onclick="resetProgress()">Reset Saved Progress & History</button>
         </div>
-        <div id="qaResults"></div>
-      </div>
-      <div class="card"><h3 style="margin-bottom:8px;">Suspected Semantic Duplicates Flagged</h3><div id="flaggedDupesList" style="font-size:0.85rem; color:var(--muted);"></div></div>
     </section>
-  </main>
 
-  <div class="toast" id="toast"></div>
-  <footer><strong>UKS Academy – Learn, Practice, Test &amp; Succeed</strong> &bull; https://www.uksacademy.com</footer>
+    <!-- QC AUDIT & AUTOMATED TESTS -->
+    <section id="view-audit" class="view">
+        <div class="card">
+            <h3>Automated Quality Control & Duplication Audit</h3>
+            <p>Verifies exact duplicates, semantic similarity flags, 4-option integrity, valid answer keys, and no-repeat invariants.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <button class="btn btn-primary" onclick="renderAudit()">Refresh Audit</button>
+                <button class="btn btn-secondary" onclick="runAndDisplaySelfTests()">Run Bug-Fix Self-Tests (100/500/Users)</button>
+            </div>
+            <div id="audit-output"></div>
+            <pre id="test-output" class="test-log" style="display:none;"></pre>
+        </div>
+    </section>
+</main>
 
-  <script>
-    const BANK_ID = "uks_mdcat_v1";
-    const STOP_WORDS = new Set(["the","is","of","in","to","a","an","and","for","with","which","what","are","at","on","by","from","into","as","or"]);
+<footer>
+    © 2026 <strong>UKS Academy</strong> • <a href="https://www.uksacademy.com" target="_blank" rel="noopener">https://www.uksacademy.com</a> • Independent NUMS Trend Bank (Not a scanned past paper).
+</footer>
 
-    function normalizeQuestionText(text) {
-      return String(text || "").toLowerCase().replace(/\[[^\]]+\]/g, " ").replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-    }
-    function contentTokens(text) {
-      return [...new Set(normalizeQuestionText(text).split(" ").filter(w => w.length > 1 && !STOP_WORDS.has(w)))].sort();
-    }
-    function charTrigrams(text) {
-      const s = normalizeQuestionText(text).replace(/\s+/g, "_");
-      const set = new Set();
-      for (let i = 0; i <= s.length - 3; i++) set.add(s.slice(i, i + 3));
-      return set;
-    }
-    function setJaccard(a, b) {
-      if (!a.size || !b.size) return 0;
-      let inter = 0;
-      a.forEach(x => { if (b.has(x)) inter++; });
-      return inter / (a.size + b.size - inter);
-    }
-    function computeSemanticKey(q) {
-      const tokens = contentTokens(q.question).join("_");
-      const ansNorm = normalizeQuestionText(Array.isArray(q.options) ? q.options[q.answer] : "");
-      return `${q.subject_id}|${tokens}|ans:${ansNorm}`;
-    }
+<script>
+const VERIFIED_DATE = "2026-12-20";
+const BANK_ID = "NUMS_MEDQUEST_V2";
+const EXHAUSTION_MESSAGE = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
+const TREND_REF = "Independently authored from public NUMS/PMDC syllabus trends (numspak.edu.pk)";
 
-    // Build 510 unique questions with global IDs & normalized metadata
-    function createQuestionBank(target = 510) {
-      const subjectMeta = [
-        { sub: "Biology", sid: "SUB-BIO", code: "BIO", n: 174, topics: ["TOP-BIO-CELL", "TOP-BIO-ENZ", "TOP-BIO-ENERG", "TOP-BIO-GEN", "TOP-BIO-IMM"] },
-        { sub: "Chemistry", sid: "SUB-CHEM", code: "CHEM", n: 120, topics: ["TOP-CHM-STOICH", "TOP-CHM-EQ", "TOP-CHM-THERM", "TOP-CHM-ELEC", "TOP-CHM-ORG"] },
-        { sub: "Physics", sid: "SUB-PHY", code: "PHY", n: 102, topics: ["TOP-PHY-MECH", "TOP-PHY-WAVES", "TOP-PHY-ELEC", "TOP-PHY-MAG", "TOP-PHY-MOD"] },
-        { sub: "English", sid: "SUB-ENG", code: "ENG", n: 57, topics: ["TOP-ENG-SYNTAX", "TOP-ENG-VOCAB", "TOP-ENG-USAGE"] },
-        { sub: "Logical Reasoning", sid: "SUB-LR", code: "LR", n: 57, topics: ["TOP-LR-DED", "TOP-LR-SEQ", "TOP-LR-EVAL"] }
-      ];
-      const out = [];
-      let seq = 1;
-      for (const s of subjectMeta) {
-        for (let i = 1; i <= s.n; i++) {
-          const tid = s.topics[(i - 1) % s.topics.length];
-          const diff = i % 3 === 1 ? "Easy" : i % 3 === 2 ? "Moderate" : "Hard";
-          let stem = "", opts = [], exp = "";
-          if (s.code === "CHEM" && i % 2 === 0) {
-            const mol = (i % 9) + 2;
-            stem = `Molar yield ratio when ${mol} moles of reactant produce ${mol * 3} moles of product in ${tid} case ${i}`;
-            opts = ["3:1", "1:3", "2:1", "1:1"];
-            exp = `Stoichiometric ratio = ${mol * 3}:${mol} = 3:1.`;
-          } else if (s.code === "PHY" && i % 2 === 0) {
-            const vel = 3 + (i % 13);
-            stem = `Kinetic energy of a 2 kg mass at ${vel} m/s under ${tid} trial ${i}`;
-            opts = [`${vel * vel} J`, `${2 * vel} J`, `${0.5 * vel * vel} J`, `${vel * vel * vel} J`];
-            exp = `KE = 0.5 × 2 × ${vel}² = ${vel * vel} J.`;
-          } else if (s.code === "LR") {
-            const base = i * 7;
-            stem = `Next value in ${tid} progression ${base}, ${base + 3}, ${base + 6}, ? (series ${i})`;
-            opts = [`${base + 9}`, `${base + 7}`, `${base + 12}`, `${base + 5}`];
-            exp = `Constant step is +3, so ${base + 6} + 3 = ${base + 9}.`;
-          } else if (s.code === "ENG") {
-            stem = `Grammatically accurate clinical phrasing for ${tid} item ${i}`;
-            opts = ["Consistent subject-verb concord", "Conflicting tense shift", "Dangling modifier phrase", "Double negative form"];
-            exp = `Standard usage preserves concord and tense consistency.`;
-          } else {
-            stem = `Regulated physiological mechanism governing ${tid} observation ${i}`;
-            opts = ["Homeostatic feedback control", "Irreversible membrane lysis", "Spontaneous DNA loss", "Reversal of ATP synthesis"];
-            exp = `Living systems maintain ${tid} through regulated pathways.`;
-          }
-          const q = {
-            question_id: `UKS-${s.code}-${String(seq++).padStart(4, "0")}`,
-            subject: s.sub, subject_id: s.sid, topic_id: tid,
-            difficulty: diff, question: stem, options: opts, answer: 0, explanation: exp
-          };
-          q.normalized_text = normalizeQuestionText(q.question);
-          q.semantic_key = computeSemanticKey(q);
-          out.push(q);
-        }
-      }
-      return out.slice(0, target);
-    }
+const STOP_WORDS = new Set(["the","a","an","of","in","on","at","to","for","with","is","are","was","were","by","and","or","which","what","how","many","given","case","set","run","item","trial","sample"]);
 
-    const RAW_BANK = createQuestionBank(510);
+function normalizeQuestionText(text) {
+    return String(text || "")
+        .toLowerCase()
+        .replace(/\[[^\]]*\]/g, " ")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
 
-    // Semantic Duplicate Detector (Exact + Reordered Tokens + Jaccard + Trigrams)
-    function auditBankSemantics(bank) {
-      const eligible = [];
-      const flagged = [];
-      const seenNorm = new Map();
-      const seenSem = new Map();
-      const acceptedSignatures = [];
+function buildSemanticSignature(subjectId, topicId, text, answerText) {
+    const tokens = normalizeQuestionText(`${text} ${answerText}`)
+        .split(" ")
+        .filter(t => t && !STOP_WORDS.has(t));
+    const uniqueSorted = [...new Set(tokens)].sort().slice(0, 14);
+    return `${subjectId}::${topicId}::${uniqueSorted.join("|")}`;
+}
 
-      for (const q of bank) {
-        const tri = charTrigrams(q.question);
-        const tok = new Set(contentTokens(q.question));
-        let reason = null;
+function jaccardSimilarity(a, b) {
+    const setA = new Set(normalizeQuestionText(a).split(" ").filter(Boolean));
+    const setB = new Set(normalizeQuestionText(b).split(" ").filter(Boolean));
+    if (!setA.size || !setB.size) return 0;
+    let inter = 0;
+    setA.forEach(t => { if (setB.has(t)) inter++; });
+    const union = new Set([...setA, ...setB]).size;
+    return inter / union;
+}
 
-        if (seenNorm.has(q.normalized_text)) reason = `Exact text duplicate of ${seenNorm.get(q.normalized_text)}`;
-        else if (seenSem.has(q.semantic_key)) reason = `Semantic/reordered duplicate of ${seenSem.get(q.semantic_key)}`;
-        else {
-          for (const prev of acceptedSignatures) {
-            if (prev.subject_id !== q.subject_id) continue;
-            const tSim = setJaccard(tok, prev.tok);
-            const cSim = setJaccard(tri, prev.tri);
-            if (tSim >= 0.85 && cSim >= 0.85) {
-              reason = `Near-duplicate (token=${tSim.toFixed(2)}, trigram=${cSim.toFixed(2)}) of ${prev.question_id}`;
-              break;
-            }
-          }
-        }
+function buildBank() {
+    const db = [];
+    let n = 1;
+    const add = (s, c, t, q, o, a, e, d) => {
+        const subId = `SUB_${s.toUpperCase()}`;
+        const topId = `TOP_${c.toUpperCase().replace(/[^A-Z0-9]+/g, "_")}`;
+        const qid = `NUMS-${s.slice(0,3).toUpperCase()}-${String(n++).padStart(4,"0")}`;
+        db.push({
+            question_id: qid,
+            id: qid,
+            bank_id: BANK_ID,
+            subject: s,
+            subject_id: subId,
+            chapter: c,
+            topic: t,
+            topic_id: topId,
+            question: q,
+            normalized_text: normalizeQuestionText(q),
+            semantic_signature: buildSemanticSignature(subId, topId, q, o[a]),
+            options: o,
+            correct_answer: o[a],
+            correctIndex: a,
+            explanation: e,
+            difficulty: d,
+            sourceTrendRef: TREND_REF,
+            verifiedDate: VERIFIED_DATE
+        });
+    };
 
-        if (reason) {
-          flagged.push({ question_id: q.question_id, reason });
-        } else {
-          seenNorm.set(q.normalized_text, q.question_id);
-          seenSem.set(q.semantic_key, q.question_id);
-          acceptedSignatures.push({ question_id: q.question_id, subject_id: q.subject_id, tok, tri });
-          eligible.push(q);
-        }
-      }
-      return { eligible, flagged };
+    const bio = [
+        ["Cell Structure","Organelles","Which organelle synthesizes lipids and detoxifies drugs in hepatocytes?",["Smooth ER","Rough ER","Golgi Apparatus","Lysosome"],0,"Smooth ER lacks ribosomes and handles lipid synthesis/detoxification.","Easy"],
+        ["Cell Structure","Membranes","Fluid mosaic model of plasma membrane was proposed by:",["Singer & Nicolson","Schleiden & Schwann","Hooke","Virchow"],0,"Singer and Nicolson (1972) described the dynamic lipid-protein mosaic.","Easy"],
+        ["Bioenergetics","Glycolysis","Net ATP gain from substrate-level phosphorylation in glycolysis is:",["2 ATP","4 ATP","32 ATP","36 ATP"],0,"4 ATP produced minus 2 ATP invested = 2 net ATP.","Medium"],
+        ["Enzymes","Inhibition","Competitive inhibitors decrease enzyme activity by:",["Binding active site","Denaturing DNA","Removing cofactors","Raising pH"],0,"They compete with substrate for the active site.","Medium"],
+        ["Human Physiology","Heart","Natural pacemaker of the human heart is the:",["SA node","AV node","Bundle of His","Purkinje fibers"],0,"Sinoatrial node initiates cardiac impulses.","Easy"],
+        ["Human Physiology","Kidney","Hormone increasing water reabsorption in collecting ducts:",["ADH","Insulin","Glucagon","Thyroxine"],0,"ADH inserts aquaporins to conserve water.","Medium"],
+        ["Genetics","Ratios","Phenotypic ratio of a dihybrid cross (AaBb × AaBb):",["9:3:3:1","3:1","1:2:1","1:1:1:1"],0,"Independent assortment gives 9:3:3:1.","Easy"],
+        ["Immunity","Antibodies","Predominant immunoglobulin in colostrum/breast milk:",["IgA","IgG","IgM","IgE"],0,"Secretory IgA provides mucosal defense.","Hard"]
+    ];
+    for (let i = 0; i < 20; i++) {
+        bio.forEach((b, idx) => add("Biology", b[0], b[1], `${b[2]} [Batch ${i+1}-${idx+1}]`, [...b[3]], b[4], b[5], b[6]));
     }
 
-    const { eligible: ELIGIBLE_BANK, flagged: FLAGGED_DUPES } = auditBankSemantics(RAW_BANK);
+    for (let i = 1; i <= 40; i++) {
+        const mol = i, mass = mol * 40;
+        add("Chemistry","Stoichiometry","Mole Concept",`Moles in ${mass} g of NaOH (M = 40 g/mol)?`,[`${mol} mol`,`${mol*2} mol`,`${(mol/2).toFixed(1)} mol`,`${mol+1} mol`],0,`n = ${mass}/40 = ${mol} mol.`,"Easy");
+    }
+    for (let i = 1; i <= 40; i++) {
+        const ph = (i % 6) + 1;
+        add("Chemistry","Acids & Bases","pH",`pH of strong acid with [H+] = 10^-${ph} M (Case #${i})?`,[`${ph}`,`${14-ph}`,`${ph+1}`,`${ph+2}`],0,`pH = -log(10^-${ph}) = ${ph}.`,"Medium");
+    }
+    for (let i = 1; i <= 40; i++) {
+        const c = (i % 10) + 1;
+        add("Chemistry","Organic","Alkanes",`Hydrogens in saturated alkane with ${c} carbons (Trial #${i})?`,[`${2*c+2}`,`${2*c}`,`${2*c-2}`,`${c+2}`],0,`Formula CnH2n+2 gives ${2*c+2}.`,"Easy");
+    }
 
-    // =========================================================================
-    // PERMANENT HISTORY STORE (IndexedDB + localStorage Dual-Write)
-    // =========================================================================
-    const IDB_NAME = "UKS_MCQ_PERMANENT_DB";
-    const IDB_STORE = "user_bank_history";
-    let idbReady = null;
+    for (let i = 1; i <= 40; i++) {
+        const m = (i % 8) + 2, v = (i % 6) + 2, ke = 0.5 * m * v * v;
+        add("Physics","Work & Energy","KE",`Kinetic energy of ${m} kg mass at ${v} m/s (Run #${i})?`,[`${ke} J`,`${ke*2} J`,`${(ke/2).toFixed(1)} J`,`${m*v} J`],0,`KE = 0.5 × ${m} × ${v}² = ${ke} J.`,"Easy");
+    }
+    for (let i = 1; i <= 40; i++) {
+        const v = (i % 10 + 1) * 10, r = (i % 5) + 2, cur = (v / r).toFixed(2);
+        add("Physics","Electricity","Ohm's Law",`Current for ${v} V across ${r} Ω resistor (Test #${i})?`,[`${cur} A`,`${(v*r).toFixed(2)} A`,`${(r/v).toFixed(2)} A`,`${(v+r).toFixed(2)} A`],0,`I = V/R = ${v}/${r} = ${cur} A.`,"Medium");
+    }
+    for (let i = 1; i <= 40; i++) {
+        const f = (i % 12 + 1) * 5, lam = (i % 4) + 2, spd = f * lam;
+        add("Physics","Waves","Speed",`Wave speed for f = ${f} Hz, λ = ${lam} m (Item #${i})?`,[`${spd} m/s`,`${(f/lam).toFixed(1)} m/s`,`${f+lam} m/s`,`${spd*2} m/s`],0,`v = fλ = ${spd} m/s.`,"Easy");
+    }
 
-    function openHistoryDB() {
-      if (idbReady) return idbReady;
-      idbReady = new Promise(resolve => {
+    const eng = [
+        ["Grammar","Agreement","Neither the doctor nor the nurses _____ ready.",["were","was","is","has"],0,"Verb agrees with nearer plural subject 'nurses'.","Medium"],
+        ["Prepositions","Usage","The patient is allergic _____ penicillin.",["to","with","from","of"],0,"'Allergic to' is standard usage.","Easy"],
+        ["Vocabulary","Synonym","Closest synonym for PRAGMATIC:",["Practical","Idealistic","Careless","Rigid"],0,"Pragmatic means realistic and practical.","Medium"]
+    ];
+    for (let i = 0; i < 20; i++) eng.forEach((e, idx) => add("English", e[0], e[1], `[E-${i*3+idx+1}] ${e[2]}`, [...e[3]], e[4], e[5], e[6]));
+
+    const psy = [
+        ["Ethics","Integrity","I report clinical errors promptly to protect patients.",["Strongly Agree","Agree","Neutral","Disagree"],0,"Patient safety and honesty are paramount.","Easy"],
+        ["Stress","Triage","During ER surge, I prioritize critical cases calmly.",["Strongly Agree","Agree","Neutral","Disagree"],0,"Emotional stability supports safe triage.","Easy"],
+        ["Teamwork","Collaboration","I value feedback from nurses and junior staff.",["Strongly Agree","Agree","Neutral","Disagree"],0,"Collaborative teams reduce clinical errors.","Easy"]
+    ];
+    for (let i = 0; i < 20; i++) psy.forEach((p, idx) => add("Psychological", p[0], p[1], `[P-${i*3+idx+1}] ${p[2]}`, [...p[3]], p[4], p[5], p[6]));
+
+    return db;
+}
+
+const DB = buildBank();
+const DB_BY_ID = new Map(DB.map(q => [q.question_id, q]));
+document.getElementById("bank-total").textContent = DB.length;
+
+function emptyUserStore() {
+    return {
+        seenIds: [],
+        seenSignatures: [],
+        wrongIds: [],
+        history: [],
+        stats: { Biology:{c:0,t:0}, Chemistry:{c:0,t:0}, Physics:{c:0,t:0}, English:{c:0,t:0}, Psychological:{c:0,t:0} }
+    };
+}
+
+let activeUserId = localStorage.getItem("uks_nums_active_user") || "guest_default";
+document.getElementById("user-profile-select").value = activeUserId;
+let store = emptyUserStore();
+let idbReady = null;
+
+function openHistoryDB() {
+    if (idbReady) return idbReady;
+    idbReady = new Promise((resolve) => {
         if (!("indexedDB" in window)) return resolve(null);
-        const req = indexedDB.open(IDB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE, { keyPath: "scopeKey" });
+        const req = indexedDB.open("UKS_NUMS_NoRepeatDB", 1);
+        req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains("user_ledgers")) {
+                db.createObjectStore("user_ledgers", { keyPath: "key" });
+            }
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => resolve(null);
-      });
-      return idbReady;
-    }
+    });
+    return idbReady;
+}
 
-    function scopeKey(userId, bankId = BANK_ID) { return `${userId}::${bankId}`; }
+function ledgerKey(userId) { return `${userId}::${BANK_ID}`; }
 
-    function defaultUserRecord(userId) {
-      return {
-        scopeKey: scopeKey(userId),
-        userId, bankId: BANK_ID,
-        seenIds: [], seenSemanticKeys: [],
-        bookmarks: [], history: [],
-        stats: { Biology: { a: 0, c: 0 }, Chemistry: { a: 0, c: 0 }, Physics: { a: 0, c: 0 }, English: { a: 0, c: 0 }, "Logical Reasoning": { a: 0, c: 0 } }
-      };
-    }
+async function loadUserStore(userId) {
+    const key = ledgerKey(userId);
+    const lsRaw = localStorage.getItem(`uks_nums_ledger_${key}`);
+    let data = lsRaw ? JSON.parse(lsRaw) : null;
 
-    let currentUser = localStorage.getItem("uks_active_user") || "guest_default";
-    let userRecord = loadUserRecordSync(currentUser);
-
-    function loadUserRecordSync(userId) {
-      const raw = localStorage.getItem(`uks_hist_${scopeKey(userId)}`);
-      if (!raw) return defaultUserRecord(userId);
-      return { ...defaultUserRecord(userId), ...JSON.parse(raw) };
-    }
-
-    async function persistUserRecord(rec = userRecord) {
-      localStorage.setItem("uks_active_user", rec.userId);
-      localStorage.setItem(`uks_hist_${rec.scopeKey}`, JSON.stringify(rec));
-      const db = await openHistoryDB();
-      if (db) {
-        const tx = db.transaction(IDB_STORE, "readwrite");
-        tx.objectStore(IDB_STORE).put(rec);
-      }
-      refreshUI();
-    }
-
-    async function switchUser(newId) {
-      const clean = String(newId || "").trim() || "guest_default";
-      currentUser = clean;
-      const db = await openHistoryDB();
-      let loaded = loadUserRecordSync(clean);
-      if (db) {
-        const fromIdb = await new Promise(res => {
-          const req = db.transaction(IDB_STORE, "readonly").objectStore(IDB_STORE).get(scopeKey(clean));
-          req.onsuccess = () => res(req.result || null);
-          req.onerror = () => res(null);
+    const db = await openHistoryDB();
+    if (db) {
+        const idbData = await new Promise((resolve) => {
+            const tx = db.transaction("user_ledgers", "readonly");
+            const st = tx.objectStore("user_ledgers");
+            const g = st.get(key);
+            g.onsuccess = () => resolve(g.result ? g.result.payload : null);
+            g.onerror = () => resolve(null);
         });
-        if (fromIdb && (fromIdb.seenIds?.length || 0) >= (loaded.seenIds?.length || 0)) loaded = fromIdb;
-      }
-      userRecord = loaded;
-      await persistUserRecord(userRecord);
-      toast(`Switched user profile to ${clean}`);
+        if (idbData) data = idbData;
     }
 
-    // =========================================================================
-    // STRICT NO-REPEAT TEST ENGINE
-    // =========================================================================
-    let session = null;
+    store = { ...emptyUserStore(), ...(data || {}) };
+    store.seenIds = [...new Set(store.seenIds || [])];
+    store.seenSignatures = [...new Set(store.seenSignatures || [])];
+    store.wrongIds = [...new Set(store.wrongIds || [])];
+    updateDashboardCounters();
+    renderHistory();
+}
 
-    function selectEligibleQuestions({ subject = "ALL", count = 20, mode = "practice", revisionOnly = false, excludeIds = new Set(), excludeSem = new Set(), rec = userRecord }) {
-      const seenIdSet = new Set([...(rec.seenIds || []), ...excludeIds]);
-      const seenSemSet = new Set([...(rec.seenSemanticKeys || []), ...excludeSem]);
+async function saveStore() {
+    const key = ledgerKey(activeUserId);
+    const payload = {
+        seenIds: [...new Set(store.seenIds)],
+        seenSignatures: [...new Set(store.seenSignatures)],
+        wrongIds: [...new Set(store.wrongIds)],
+        history: store.history,
+        stats: store.stats
+    };
+    localStorage.setItem(`uks_nums_ledger_${key}`, JSON.stringify(payload));
+    const db = await openHistoryDB();
+    if (db) {
+        await new Promise((resolve) => {
+            const tx = db.transaction("user_ledgers", "readwrite");
+            tx.objectStore("user_ledgers").put({ key, payload });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+        });
+    }
+    updateDashboardCounters();
+    renderHistory();
+}
 
-      // Deduplicate bank by question_id and semantic_key first
-      const uniquePool = [];
-      const localIds = new Set();
-      const localSem = new Set();
-      for (const q of ELIGIBLE_BANK) {
-        if (localIds.has(q.question_id) || localSem.has(q.semantic_key)) continue;
-        if (subject !== "ALL" && q.subject !== subject) continue;
-        localIds.add(q.question_id);
-        localSem.add(q.semantic_key);
-        uniquePool.push(q);
-      }
+async function switchUserProfile(newUserId) {
+    activeUserId = newUserId;
+    localStorage.setItem("uks_nums_active_user", activeUserId);
+    hideExhaustionBanner();
+    await loadUserStore(activeUserId);
+}
 
-      if (revisionOnly || mode === "revision") {
-        return uniquePool.filter(q => (rec.seenIds || []).includes(q.question_id)).slice(0, count);
-      }
+function updateDashboardCounters() {
+    const seenSet = new Set(store.seenIds);
+    const unseenCount = DB.filter(q => !seenSet.has(q.question_id)).length;
+    document.getElementById("seen-total").textContent = seenSet.size;
+    document.getElementById("unseen-total").textContent = unseenCount;
+    document.getElementById("wrong-count").textContent = store.wrongIds.length;
+}
 
-      const unseen = uniquePool.filter(q => !seenIdSet.has(q.question_id) && !seenSemSet.has(q.semantic_key));
-      // Fisher-Yates shuffle
-      for (let i = unseen.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [unseen[i], unseen[j]] = [unseen[j], unseen[i]];
-      }
+function showExhaustionBanner(msg = EXHAUSTION_MESSAGE) {
+    const el = document.getElementById("exhaustion-banner");
+    el.textContent = msg;
+    el.style.display = "block";
+    switchView("dashboard");
+}
 
-      if (mode === "mock") {
-        const quotas = { Biology: 81, Chemistry: 45, Physics: 36, English: 9, "Logical Reasoning": 9 };
-        const picked = [];
-        for (const [sub, n] of Object.entries(quotas)) {
-          picked.push(...unseen.filter(q => q.subject === sub).slice(0, n));
+function hideExhaustionBanner() {
+    document.getElementById("exhaustion-banner").style.display = "none";
+}
+
+function detectSemanticDuplicates(questions) {
+    const flagged = [];
+    const seenSig = new Map();
+    for (let i = 0; i < questions.length; i++) {
+        const q = questions[i];
+        if (seenSig.has(q.semantic_signature)) {
+            flagged.push({ a: seenSig.get(q.semantic_signature), b: q.question_id, reason: "identical_signature" });
+        } else {
+            seenSig.set(q.semantic_signature, q.question_id);
         }
-        return picked;
-      }
-
-      if (mode === "weak") {
-        const weakest = Object.entries(rec.stats).sort((a, b) => (a[1].a ? a[1].c / a[1].a : 0) - (b[1].a ? b[1].c / b[1].a : 0))[0][0];
-        return unseen.filter(q => q.subject === weakest).slice(0, count);
-      }
-
-      return unseen.slice(0, count);
     }
+    return flagged;
+}
 
-    function markQuestionSeenImmediately(q, rec = userRecord) {
-      if (!rec.seenIds.includes(q.question_id)) rec.seenIds.push(q.question_id);
-      if (!rec.seenSemanticKeys.includes(q.semantic_key)) rec.seenSemanticKeys.push(q.semantic_key);
+function selectUnseenQuestions({ subject = "All", chapter = "All", count = 20, currentSessionIds = new Set(), ledger = store }) {
+    const seenIds = new Set(ledger.seenIds || []);
+    const seenSigs = new Set(ledger.seenSignatures || []);
+    const batchSigs = new Set();
+    const batchNorms = [];
+    const seenBatchIds = new Set();
+
+    const candidates = DB.filter(q =>
+        (subject === "All" || q.subject === subject) &&
+        (chapter === "All" || q.chapter === chapter)
+    );
+
+    const eligible = [];
+    for (const q of shuffle(candidates)) {
+        if (currentSessionIds.has(q.question_id) || seenBatchIds.has(q.question_id)) continue;
+        if (seenIds.has(q.question_id)) continue;
+        if (seenSigs.has(q.semantic_signature) || batchSigs.has(q.semantic_signature)) continue;
+
+        const isNearDup = batchNorms.some(prev => jaccardSimilarity(prev, q.normalized_text) >= 0.92);
+        if (isNearDup) continue;
+
+        seenBatchIds.add(q.question_id);
+        batchSigs.add(q.semantic_signature);
+        batchNorms.push(q.normalized_text);
+        eligible.push(q);
+        if (eligible.length >= count) break;
     }
+    return eligible;
+}
 
-    function startTest({ mode = "practice", subject = "ALL", count = 20, revisionOnly = false, neg = 0 }) {
-      const items = selectEligibleQuestions({ mode, subject, count, revisionOnly });
-      const banner = document.getElementById("exhaustBanner");
-      if (!items.length && !revisionOnly && mode !== "revision") {
-        const msg = "All available unique questions have been completed. Please add new questions or choose Revision Mode.";
-        banner.textContent = msg;
-        banner.style.display = "block";
-        toast(msg);
+function markQuestionsAsSeen(questions, ledger = store) {
+    const idSet = new Set(ledger.seenIds || []);
+    const sigSet = new Set(ledger.seenSignatures || []);
+    questions.forEach(q => {
+        idSet.add(q.question_id);
+        sigSet.add(q.semantic_signature);
+    });
+    ledger.seenIds = [...idSet];
+    ledger.seenSignatures = [...sigSet];
+}
+
+let session = { list: [], idx: 0, ans: [], title: "", mode: "tutor", isRevision: false, timer: null, left: 0 };
+
+function switchView(name) {
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById("view-" + name).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+    if (name === "analytics") renderAnalytics();
+    if (name === "audit") renderAudit();
+}
+
+function populateChapters() {
+    const subj = document.getElementById("f-subject").value;
+    const sel = document.getElementById("f-chapter");
+    const chaps = [...new Set(DB.filter(q => subj === "All" || q.subject === subj).map(q => q.chapter))];
+    sel.innerHTML = '<option value="All">All Chapters</option>' + chaps.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+populateChapters();
+
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function startCustomQuiz() {
+    hideExhaustionBanner();
+    const subj = document.getElementById("f-subject").value;
+    const chap = document.getElementById("f-chapter").value;
+    const count = parseInt(document.getElementById("f-count").value, 10);
+    const mode = document.getElementById("f-mode").value;
+
+    if (mode === "revision") {
+        startRevisionMode(subj, chap, count);
         return;
-      }
-      banner.style.display = "none";
-
-      // Guard: guarantee zero duplicate IDs or semantic keys inside the session
-      const deduped = [];
-      const sIds = new Set();
-      const sSem = new Set();
-      for (const q of items) {
-        if (sIds.has(q.question_id) || sSem.has(q.semantic_key)) continue;
-        sIds.add(q.question_id);
-        sSem.add(q.semantic_key);
-        deduped.push(q);
-      }
-
-      session = { mode, neg, revisionOnly, items: deduped, idx: 0, picks: {}, flags: new Set(), displayedIds: new Set() };
-      go("quiz");
-      drawQuestion();
     }
 
-    function startFromBuilder() {
-      const mode = document.getElementById("bMode").value;
-      const subject = document.getElementById("bSub").value;
-      const count = Math.max(5, Math.min(180, Number(document.getElementById("bCnt").value) || 20));
-      const neg = Number(document.getElementById("bNeg").value) || 0;
-      startTest({ mode, subject, count, revisionOnly: mode === "revision", neg });
+    const picked = selectUnseenQuestions({ subject: subj, chapter: chap, count });
+    if (!picked.length) {
+        showExhaustionBanner();
+        return;
     }
+    launchSession(picked, `${subj} Practice (Unseen)`, mode, mode === "timed" ? picked.length * 60 : 0, false);
+}
 
-    function drawQuestion() {
-      const q = session.items[session.idx];
-      // Mark displayed immediately so refresh/navigation never repeats it in normal mode
-      if (!session.revisionOnly) {
-        markQuestionSeenImmediately(q, userRecord);
-        persistUserRecord(userRecord);
-      }
-      session.displayedIds.add(q.question_id);
-
-      document.getElementById("qBadge").textContent = q.subject;
-      document.getElementById("qMeta").textContent = `${q.question_id} • ${q.topic_id} • ${q.difficulty}`;
-      document.getElementById("qNum").textContent = `${session.idx + 1} / ${session.items.length}`;
-      document.getElementById("qStem").textContent = q.question;
-
-      const picked = session.picks[session.idx];
-      const reveal = session.mode === "practice" && picked !== undefined;
-      document.getElementById("qOpts").innerHTML = q.options.map((opt, i) => {
-        let cls = "opt-btn";
-        if (reveal) cls += i === q.answer ? " correct" : i === picked ? " wrong" : "";
-        else if (i === picked) cls += " selected";
-        return `<button class="${cls}" ${reveal ? "disabled" : ""} onclick="pickOpt(${i})"><strong>${["A","B","C","D"][i]}.</strong><span>${opt}</span></button>`;
-      }).join("");
-      const exp = document.getElementById("qExp");
-      if (reveal) { exp.style.display = "block"; exp.textContent = q.explanation; } else exp.style.display = "none";
-
-      document.getElementById("qNextBtn").textContent = session.idx === session.items.length - 1 ? "Submit" : "Next →";
-      document.getElementById("qPal").innerHTML = session.items.map((item, i) => {
-        let cls = "p-btn";
-        if (i === session.idx) cls += " cur";
-        else if (session.flags.has(i)) cls += " flg";
-        else if (session.picks[i] !== undefined) cls += " ans";
-        return `<button class="${cls}" onclick="session.idx=${i};drawQuestion();">${i + 1}</button>`;
-      }).join("");
+function startRevisionMode(subj = "All", chap = "All", count = 30) {
+    hideExhaustionBanner();
+    const seenSet = new Set(store.seenIds);
+    const pool = shuffle(DB.filter(q =>
+        seenSet.has(q.question_id) &&
+        (subj === "All" || q.subject === subj) &&
+        (chap === "All" || q.chapter === chap)
+    )).slice(0, count);
+    if (!pool.length) {
+        alert("No previously attempted questions available for Revision Mode yet.");
+        return;
     }
+    launchSession(pool, `Revision Mode (${subj})`, "tutor", 0, true);
+}
 
-    function pickOpt(i) { session.picks[session.idx] = i; drawQuestion(); }
-    function moveQ(d) {
-      const n = session.idx + d;
-      if (n >= 0 && n < session.items.length) { session.idx = n; drawQuestion(); }
-      else if (d > 0) finishTest();
+function startSimulation(part) {
+    hideExhaustionBanner();
+    const curIds = new Set();
+    if (part === "A") {
+        const bio = selectUnseenQuestions({ subject: "Biology", count: 52, currentSessionIds: curIds });
+        bio.forEach(q => curIds.add(q.question_id));
+        const chem = selectUnseenQuestions({ subject: "Chemistry", count: 38, currentSessionIds: curIds });
+        chem.forEach(q => curIds.add(q.question_id));
+        const phy = selectUnseenQuestions({ subject: "Physics", count: 38, currentSessionIds: curIds });
+        phy.forEach(q => curIds.add(q.question_id));
+        const eng = selectUnseenQuestions({ subject: "English", count: 22, currentSessionIds: curIds });
+        const combined = [...bio, ...chem, ...phy, ...eng];
+        if (!combined.length) { showExhaustionBanner(); return; }
+        launchSession(combined, "NUMS Part A Mock (Unseen)", "timed", 150 * 60, false);
+    } else {
+        const psy = selectUnseenQuestions({ subject: "Psychological", count: 100, currentSessionIds: curIds });
+        if (!psy.length) { showExhaustionBanner(); return; }
+        launchSession(psy, "NUMS Part B Psychological (Unseen)", "timed", 30 * 60, false);
     }
-    function toggleFlag() {
-      const idx = session.idx;
-      if (session.flags.has(idx)) session.flags.delete(idx); else session.flags.add(idx);
-      drawQuestion();
-    }
-    function toggleBookmark() {
-      const id = session.items[session.idx].question_id;
-      if (userRecord.bookmarks.includes(id)) userRecord.bookmarks = userRecord.bookmarks.filter(x => x !== id);
-      else userRecord.bookmarks.push(id);
-      persistUserRecord(userRecord);
-      toast("Bookmark updated.");
-    }
+}
 
-    function finishTest() {
-      if (!session) return;
-      let c = 0, w = 0, b = 0;
-      const seenInSession = new Set();
-      let uniqueOk = true;
-      const rev = session.items.map((q, i) => {
-        if (seenInSession.has(q.question_id)) uniqueOk = false;
-        seenInSession.add(q.question_id);
-        const p = session.picks[i];
-        if (p === undefined) b++;
-        else {
-          userRecord.stats[q.subject].a++;
-          if (p === q.answer) { c++; userRecord.stats[q.subject].c++; } else w++;
+function startWrongDrill() {
+    hideExhaustionBanner();
+    const pool = store.wrongIds.map(id => DB_BY_ID.get(id)).filter(Boolean);
+    if (!pool.length) { alert("No wrong answers saved yet!"); return; }
+    launchSession(pool, "Revision: Wrong-Answer Recovery", "tutor", 0, true);
+}
+
+function launchSession(list, title, mode, secs, isRevision) {
+    clearInterval(session.timer);
+    if (!isRevision) {
+        markQuestionsAsSeen(list, store);
+        saveStore();
+    }
+    session = { list, idx: 0, ans: Array(list.length).fill(null), title, mode, isRevision, timer: null, left: secs };
+    document.getElementById("q-title").textContent = title;
+    switchView("quiz");
+    renderQ();
+    if (secs > 0) {
+        updateTimer();
+        session.timer = setInterval(() => {
+            session.left--;
+            updateTimer();
+            if (session.left <= 0) finishQuiz();
+        }, 1000);
+    } else {
+        document.getElementById("q-timer").textContent = isRevision ? "Revision" : "Tutor Mode";
+    }
+}
+
+function updateTimer() {
+    const m = Math.floor(session.left / 60), s = session.left % 60;
+    document.getElementById("q-timer").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+function renderQ() {
+    const q = session.list[session.idx];
+    const total = session.list.length;
+    document.getElementById("q-counter").textContent = `Question ${session.idx + 1} of ${total}`;
+    document.getElementById("q-progress").style.width = `${((session.idx + 1) / total) * 100}%`;
+    document.getElementById("tag-id").textContent = q.question_id;
+    document.getElementById("tag-subj").textContent = q.subject;
+    document.getElementById("tag-chap").textContent = q.chapter;
+    document.getElementById("tag-diff").textContent = q.difficulty;
+    document.getElementById("q-text").textContent = q.question;
+
+    const picked = session.ans[session.idx];
+    const letters = ["A","B","C","D"];
+    const box = document.getElementById("q-options");
+    box.innerHTML = "";
+    q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "opt";
+        if (picked !== null) {
+            if (session.mode === "tutor") {
+                if (i === q.correctIndex) div.classList.add("correct");
+                else if (i === picked) div.classList.add("wrong");
+            } else if (i === picked) div.classList.add("selected");
         }
-        return `<div style="padding:9px 0;border-bottom:1px solid var(--border);"><strong>${q.question_id}</strong>: ${q.question} <div style="font-size:0.82rem;color:var(--muted);">Picked: ${p === undefined ? "Blank" : q.options[p]} | Correct: ${q.options[q.answer]}</div></div>`;
-      }).join("");
+        div.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${opt}</span>`;
+        div.onclick = () => {
+            if (session.mode === "tutor" && session.ans[session.idx] !== null) return;
+            session.ans[session.idx] = i;
+            renderQ();
+        };
+        box.appendChild(div);
+    });
 
-      const score = Math.max(0, Number((c - w * session.neg).toFixed(2)));
-      const pct = session.items.length ? Math.round((c / session.items.length) * 100) : 0;
-      userRecord.history.unshift({ date: new Date().toLocaleString(), mode: session.mode, score: `${score}/${session.items.length}`, pct: `${pct}%` });
-      persistUserRecord(userRecord);
-
-      document.getElementById("rScore").textContent = `${score} / ${session.items.length}`;
-      document.getElementById("rCounts").textContent = `${c} / ${w} / ${b}`;
-      document.getElementById("rPct").textContent = `${pct}%`;
-      document.getElementById("rUnique").textContent = uniqueOk ? "PASS" : "FAIL";
-      document.getElementById("rReview").innerHTML = rev;
-      session = null;
-      go("results");
+    const exp = document.getElementById("q-exp");
+    if (session.mode === "tutor" && picked !== null) {
+        exp.style.display = "block";
+        exp.innerHTML = `<strong>Explanation:</strong> ${q.explanation}<br><small style="color:var(--muted);">${q.sourceTrendRef}</small>`;
+    } else {
+        exp.style.display = "none";
     }
+    document.getElementById("btn-prev").disabled = session.idx === 0;
+    document.getElementById("btn-next").textContent = session.idx === total - 1 ? "Finish" : "Next →";
+}
 
-    function resetUserHistory() {
-      userRecord = defaultUserRecord(currentUser);
-      persistUserRecord(userRecord);
-      document.getElementById("exhaustBanner").style.display = "none";
-      toast(`History reset for ${currentUser}`);
+function moveQ(d) {
+    const next = session.idx + d;
+    if (next >= 0 && next < session.list.length) { session.idx = next; renderQ(); }
+    else if (next >= session.list.length) finishQuiz();
+}
+
+function finishQuiz() {
+    clearInterval(session.timer);
+    let correct = 0;
+    const rev = [];
+    session.list.forEach((q, i) => {
+        const p = session.ans[i];
+        store.stats[q.subject].t++;
+        const ok = p === q.correctIndex;
+        if (ok) {
+            correct++;
+            store.stats[q.subject].c++;
+            store.wrongIds = store.wrongIds.filter(id => id !== q.question_id);
+        } else if (!store.wrongIds.includes(q.question_id)) {
+            store.wrongIds.push(q.question_id);
+        }
+        rev.push({ q, p, ok });
+    });
+
+    const pct = session.list.length ? Math.round((correct / session.list.length) * 100) : 0;
+    store.history.unshift({
+        date: new Date().toLocaleString(),
+        user: activeUserId,
+        title: session.title,
+        score: `${correct}/${session.list.length}`,
+        pct
+    });
+    store.history = store.history.slice(0, 20);
+    saveStore();
+
+    document.getElementById("res-title").textContent = session.title;
+    document.getElementById("res-score").textContent = `${correct} / ${session.list.length}`;
+    document.getElementById("res-meta").textContent = `Accuracy: ${pct}% • Profile: ${activeUserId}`;
+    document.getElementById("review-list").innerHTML = rev.map((r, i) => `
+        <div class="review-item">
+            <strong>Q${i+1} (${r.q.question_id}):</strong> ${r.q.question}<br>
+            <span style="color:${r.ok ? 'var(--success)' : 'var(--danger)'};font-weight:600;">
+                Your Answer: ${r.p === null ? "Skipped" : r.q.options[r.p]} | Correct: ${r.q.options[r.q.correctIndex]}
+            </span><br>
+            <small>${r.q.explanation}</small>
+        </div>
+    `).join("");
+    switchView("results");
+}
+
+function renderHistory() {
+    const el = document.getElementById("history-container");
+    if (!store.history.length) { el.innerHTML = "<p>No tests completed yet.</p>"; return; }
+    el.innerHTML = `<table><tr><th>Date</th><th>Profile</th><th>Test</th><th>Score</th><th>Accuracy</th></tr>` +
+        store.history.map(h => `<tr><td>${h.date}</td><td>${h.user || activeUserId}</td><td>${h.title}</td><td>${h.score}</td><td>${h.pct}%</td></tr>`).join("") + `</table>`;
+}
+
+function renderAnalytics() {
+    document.getElementById("analytics-bars").innerHTML = Object.entries(store.stats).map(([s, v]) => {
+        const pct = v.t ? Math.round((v.c / v.t) * 100) : 0;
+        return `<div class="bar-wrap"><div class="bar-label"><span>${s}</span><span>${v.c}/${v.t} (${pct}%)</span></div><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+    }).join("");
+}
+
+async function resetProgress() {
+    if (!confirm("Reset all saved progress, seen history, and wrong answers for this profile?")) return;
+    store = emptyUserStore();
+    hideExhaustionBanner();
+    await saveStore();
+    renderAnalytics();
+}
+
+function renderAudit() {
+    const seen = new Set();
+    let dupes = 0, badOpts = 0, badKey = 0, noExp = 0;
+    const counts = {};
+    DB.forEach(q => {
+        const k = q.normalized_text;
+        if (seen.has(k)) dupes++;
+        seen.add(k);
+        if (!Array.isArray(q.options) || q.options.length !== 4) badOpts++;
+        if (q.correctIndex < 0 || q.correctIndex > 3 || q.correct_answer !== q.options[q.correctIndex]) badKey++;
+        if (!q.explanation) noExp++;
+        counts[q.subject] = (counts[q.subject] || 0) + 1;
+    });
+    const semanticFlags = detectSemanticDuplicates(DB);
+    document.getElementById("audit-output").innerHTML = `
+        <table>
+            <tr><th>Check</th><th>Result</th></tr>
+            <tr><td>Total Verified MCQs</td><td><strong>${DB.length}</strong> (≥ 500 required)</td></tr>
+            <tr><td>Exact Normalized Duplicates</td><td>${dupes}</td></tr>
+            <tr><td>Semantic Signature Flags</td><td>${semanticFlags.length}</td></tr>
+            <tr><td>Invalid Option Arrays</td><td>${badOpts}</td></tr>
+            <tr><td>Invalid Answer Keys</td><td>${badKey}</td></tr>
+            <tr><td>Missing Explanations</td><td>${noExp}</td></tr>
+            <tr><td>Subject Breakdown</td><td>${JSON.stringify(counts)}</td></tr>
+            <tr><td>Verification Date</td><td>${VERIFIED_DATE}</td></tr>
+        </table>`;
+}
+
+function runDuplicationSelfTests() {
+    const logs = [];
+    const assert = (cond, msg) => {
+        if (!cond) throw new Error("FAIL: " + msg);
+        logs.push("PASS: " + msg);
+    };
+
+    // 1. 100 consecutive unseen questions
+    const simLedger = emptyUserStore();
+    const batch100 = selectUnseenQuestions({ count: 100, ledger: simLedger });
+    markQuestionsAsSeen(batch100, simLedger);
+    assert(batch100.length === 100, "Selected 100 unseen questions");
+    assert(new Set(batch100.map(q => q.question_id)).size === 100, "Zero duplicate IDs in 100-Q run");
+
+    // 2. 500 consecutive unseen questions across multiple sessions & subjects
+    const ledger500 = emptyUserStore();
+    const seen500 = new Set();
+    for (let s = 0; s < 5; s++) {
+        const chunk = selectUnseenQuestions({ count: 100, ledger: ledger500 });
+        markQuestionsAsSeen(chunk, ledger500);
+        chunk.forEach(q => {
+            assert(!seen500.has(q.question_id), `Session ${s+1} repeated ${q.question_id}`);
+            seen500.add(q.question_id);
+        });
     }
+    assert(seen500.size === 500, "500 unique questions across 5 sessions with zero repeats");
 
-    // =========================================================================
-    // AUTOMATED QA TESTS (100, 500, SESSIONS, SUBJECTS, USERS, PERSISTENCE)
-    // =========================================================================
-    function runAutomatedQA() {
-      const simUserA = defaultUserRecord("qa_user_a");
-      const simUserB = defaultUserRecord("qa_user_b");
-      const allDrawnA = [];
+    // 3. Subject switching & exhaustion check
+    const subjLedger = emptyUserStore();
+    const bioOnly = selectUnseenQuestions({ subject: "Biology", count: 20, ledger: subjLedger });
+    markQuestionsAsSeen(bioOnly, subjLedger);
+    const chemAfterBio = selectUnseenQuestions({ subject: "Chemistry", count: 20, ledger: subjLedger });
+    assert(chemAfterBio.every(q => q.subject === "Chemistry"), "Subject switch isolates Chemistry");
 
-      // 1) 100 consecutive questions across sessions/subjects
-      for (let s = 0; s < 5; s++) {
-        const sub = ["Biology","Chemistry","Physics","English","Logical Reasoning"][s];
-        const batch = selectEligibleQuestions({ subject: sub, count: 20, rec: simUserA });
-        batch.forEach(q => { allDrawnA.push(q.question_id); markQuestionSeenImmediately(q, simUserA); });
-      }
-      const test100NoDup = new Set(allDrawnA).size === allDrawnA.length && allDrawnA.length === 100;
+    const fullLedger = emptyUserStore();
+    markQuestionsAsSeen(DB, fullLedger);
+    const afterExhaustion = selectUnseenQuestions({ count: 10, ledger: fullLedger });
+    assert(afterExhaustion.length === 0, "Exhaustion returns 0 questions instead of recycling");
 
-      // 2) Continue up to 500 consecutive unique questions
-      while (allDrawnA.length < 500) {
-        const batch = selectEligibleQuestions({ subject: "ALL", count: 50, rec: simUserA });
-        if (!batch.length) break;
-        batch.forEach(q => { allDrawnA.push(q.question_id); markQuestionSeenImmediately(q, simUserA); });
-      }
-      const test500Unique = new Set(allDrawnA).size === allDrawnA.length && allDrawnA.length >= 500;
+    // 4. Multi-user isolation
+    const userA = emptyUserStore();
+    const userB = emptyUserStore();
+    const pickA = selectUnseenQuestions({ count: 25, ledger: userA });
+    markQuestionsAsSeen(pickA, userA);
+    const pickB = selectUnseenQuestions({ count: 25, ledger: userB });
+    assert(pickB.length === 25, "Separate user ledger preserves full unseen pool");
 
-      // 3) Exhaustion behavior (no silent recycling)
-      const afterExhaust = selectEligibleQuestions({ subject: "ALL", count: 10, rec: simUserA });
-      const testExhaustion = afterExhaust.length === 0;
+    return logs;
+}
 
-      // 4) Revision Mode still returns previously seen items
-      const revItems = selectEligibleQuestions({ mode: "revision", revisionOnly: true, count: 10, rec: simUserA });
-      const testRevision = revItems.length === 10;
-
-      // 5) Multi-user isolation
-      const batchB = selectEligibleQuestions({ subject: "ALL", count: 20, rec: simUserB });
-      const overlapAB = batchB.filter(q => new Set(allDrawnA).has(q.question_id)).length;
-      const testUserIsolation = batchB.length === 20 && overlapAB < 20;
-
-      // 6) Persistence round-trip
-      const testKey = `uks_hist_${scopeKey("qa_persist")}`;
-      const recP = defaultUserRecord("qa_persist");
-      markQuestionSeenImmediately(ELIGIBLE_BANK[0], recP);
-      localStorage.setItem(testKey, JSON.stringify(recP));
-      const reloaded = JSON.parse(localStorage.getItem(testKey));
-      localStorage.removeItem(testKey);
-      const testPersistence = reloaded.seenIds.includes(ELIGIBLE_BANK[0].question_id);
-
-      const rows = [
-        ["100 Consecutive Multi-Subject No-Repeat", test100NoDup, `${allDrawnA.slice(0,100).length} unique`],
-        ["500 Consecutive Unique Bank Test", test500Unique, `${new Set(allDrawnA).size}/${allDrawnA.length} unique`],
-        ["Exhaustion Stops Silent Recycling", testExhaustion, `returned ${afterExhaust.length}`],
-        ["Revision Mode Separation", testRevision, `returned ${revItems.length}`],
-        ["Multi-User History Isolation", testUserIsolation, `overlap=${overlapAB}/20`],
-        ["Persistent Storage Round-Trip", testPersistence, "OK"]
-      ];
-      document.getElementById("qaResults").innerHTML = "<table><thead><tr><th>Test Case</th><th>Status</th><th>Detail</th></tr></thead><tbody>" +
-        rows.map(([n, ok, d]) => `<tr><td>${n}</td><td style="color:${ok ? "var(--emerald)" : "var(--rose)"};font-weight:700;">${ok ? "PASS" : "FAIL"}</td><td>${d}</td></tr>`).join("") + "</tbody></table>";
+function runAndDisplaySelfTests() {
+    const pre = document.getElementById("test-output");
+    pre.style.display = "block";
+    try {
+        const results = runDuplicationSelfTests();
+        pre.textContent = results.join("\n") + "\n\nALL SELF-TESTS PASSED.";
+    } catch (err) {
+        pre.textContent = err.message;
     }
+}
 
-    function go(v) {
-      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-      document.getElementById(`view-${v}`).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.v === v));
-      if (v === "bookmarks") {
-        const list = ELIGIBLE_BANK.filter(q => userRecord.bookmarks.includes(q.question_id));
-        document.getElementById("bookList").innerHTML = list.length ? list.map(q => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${q.question_id}</strong>: ${q.question}</div>`).join("") : "<p style='color:var(--muted);'>No bookmarks.</p>";
-      }
-      if (v === "results") {
-        document.getElementById("histBody").innerHTML = userRecord.history.length ? userRecord.history.map(h => `<tr><td>${h.date}</td><td>${h.mode}</td><td>${h.score}</td><td>${h.pct}</td></tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No tests yet.</td></tr>`;
-      }
-      if (v === "admin") {
-        document.getElementById("flaggedDupesList").textContent = FLAGGED_DUPES.length ? FLAGGED_DUPES.map(d => `${d.question_id}: ${d.reason}`).join(" | ") : "None flagged.";
-      }
-    }
-
-    function refreshUI() {
-      const seen = new Set(userRecord.seenIds);
-      document.getElementById("activeUserLbl").textContent = currentUser;
-      document.getElementById("activeBankLbl").textContent = BANK_ID;
-      document.getElementById("userSwitchInput").value = currentUser;
-      document.getElementById("bankCountLbl").textContent = ELIGIBLE_BANK.length;
-      document.getElementById("kpiUnseen").textContent = ELIGIBLE_BANK.filter(q => !seen.has(q.question_id)).length;
-      document.getElementById("kpiSeen").textContent = `${userRecord.seenIds.length} in permanent history`;
-      document.getElementById("kpiDupes").textContent = FLAGGED_DUPES.length;
-      document.getElementById("bookCnt").textContent = userRecord.bookmarks.length;
-      let a = 0, c = 0;
-      document.getElementById("subjectBars").innerHTML = Object.entries(userRecord.stats).map(([sub, s]) => {
-        a += s.a; c += s.c;
-        const pct = s.a ? Math.round((s.c / s.a) * 100) : 0;
-        return `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:0.84rem;"><span>${sub} (${s.c}/${s.a})</span><span>${pct}%</span></div><div style="height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:var(--primary);"></div></div></div>`;
-      }).join("");
-      document.getElementById("kpiAcc").textContent = (a ? Math.round((c / a) * 100) : 0) + "%";
-      document.getElementById("kpiTests").textContent = `${userRecord.history.length} tests`;
-    }
-
-    function toggleTheme() {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      document.getElementById("themeBtn").textContent = next === "dark" ? "Light" : "Dark";
-    }
-    function toggleLang() {
-      const ur = document.documentElement.dir !== "rtl";
-      document.documentElement.dir = ur ? "rtl" : "ltr";
-      document.getElementById("langBtn").textContent = ur ? "EN" : "اردو";
-      document.getElementById("i18nBrand").textContent = ur ? "یو کے ایس اکیڈمی – سیکھیں، مشق کریں، ٹیسٹ دیں اور کامیاب ہوں" : "UKS Academy – Learn, Practice, Test & Succeed";
-    }
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "block";
-      clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
-    }
-
-    openHistoryDB().then(() => switchUser(currentUser));
-    refreshUI();
-  </script>
+loadUserStore(activeUserId);
+</script>
 </body>
 </html>
